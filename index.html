@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Video Editor & Motion Graphics</title>
+<meta name="description" content="Video editing and motion graphics portfolio: reels, documentaries, ads and showreel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a href="#top" class="brand" id="brand">YN</a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact" class="nav-cta">Hire me</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <video class="hero-bg" id="heroVideo" autoplay muted loop playsinline></video>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <p class="eyebrow" id="heroRole"></p>
+    <h1 id="heroName"></h1>
+    <p class="hero-tag" id="heroTag"></p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" id="playReel">▶ Watch showreel</button>
+      <a class="btn btn-ghost" href="#work">See my work</a>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</section>
+
+<section class="section" id="work">
+  <div class="section-head">
+    <span class="num">01</span>
+    <h2>Selected Work</h2>
+  </div>
+  <div class="filters" id="filters">
+    <button data-f="all" class="active">All</button>
+    <button data-f="reels">Reels</button>
+    <button data-f="documentary">Documentary</button>
+    <button data-f="motion">Motion Graphics</button>
+    <button data-f="ads">Promo & Ads</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-head">
+    <span class="num">02</span>
+    <h2>About</h2>
+  </div>
+  <div class="about">
+    <div class="avatar" id="avatar"></div>
+    <div class="about-text" id="aboutText"></div>
+  </div>
+  <div class="services" id="services"></div>
+</section>
+
+<section class="section" id="resume">
+  <div class="section-head">
+    <span class="num">03</span>
+    <h2>Resume</h2>
+    <a class="btn btn-small" id="resumeBtn" target="_blank">Download resume ↓</a>
+  </div>
+  <div class="resume">
+    <div>
+      <h3 class="col-title">Experience</h3>
+      <div class="timeline" id="experience"></div>
+      <h3 class="col-title">Education</h3>
+      <div class="timeline" id="education"></div>
+    </div>
+    <div>
+      <h3 class="col-title">Skills</h3>
+      <div class="chips" id="skills"></div>
+      <h3 class="col-title">Software</h3>
+      <div class="chips" id="tools"></div>
+      <h3 class="col-title">Languages</h3>
+      <div class="chips" id="languages"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <p class="eyebrow">Have a project?</p>
+  <h2 class="contact-title">Let's make something<br>people watch twice.</h2>
+  <div class="contact-btns" id="contactBtns"></div>
+</section>
+
+<footer class="foot">
+  <span id="footName"></span> · <span id="year"></span>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <div class="lb-body" id="lbBody"></div>
+  <div class="lb-info" id="lbInfo"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

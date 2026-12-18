@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inter","Noto Sans Devanagari",sans-serif;background:#e9e6e0;color:#1a1a1a;line-height:1.5}
+  .bar{text-align:center;padding:16px}
+  .bar button,.bar a{font:600 14px Inter;padding:10px 20px;border-radius:99px;border:0;background:#111;color:#fff;cursor:pointer;text-decoration:none;margin:0 4px}
+  .page{width:210mm;min-height:297mm;margin:0 auto 30px;background:#fff;padding:16mm 16mm;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #f5b627;padding-bottom:12px;margin-bottom:20px}
+  h1{font-family:Anton,sans-serif;font-weight:400;font-size:44px;line-height:1;text-transform:uppercase}
+  .role{font-weight:600;color:#a87400;margin-top:4px}
+  .contact{text-align:right;font-size:12px;color:#444}
+  .cols{display:grid;grid-template-columns:1.6fr 1fr;gap:28px}
+  h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#888;margin:0 0 10px;border-bottom:1px solid #ddd;padding-bottom:4px}
+  section{margin-bottom:20px}
+  .item{margin-bottom:12px}
+  .item b{font-size:15px}
+  .meta{font-size:12px;color:#666}
+  ul{margin:4px 0 0 16px;font-size:13px}
+  p{font-size:13px}
+  p+p{margin-top:6px}
+  .chips span{display:inline-block;font-size:12px;border:1px solid #ccc;border-radius:99px;padding:3px 10px;margin:0 4px 6px 0}
+  .work li{margin-bottom:3px}
+  @media print{body{background:#fff}.bar{display:none}.page{box-shadow:none;margin:0;width:auto;min-height:0}@page{size:A4;margin:0}}
+  @media (max-width:820px){.page{width:auto;min-height:0;margin:0 10px 20px;padding:24px}.cols{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start;gap:10px}.contact{text-align:left}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← Portfolio</a><button onclick="print()">Save as PDF / Print</button></div>
+<div class="page" id="page"></div>
+<script src="data.js"></script>
+<script>
+  const S = SITE, esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.title = `${S.name} — Resume`;
+  const tl = l => l.map(e => `<div class="item"><b>${esc(e.title)}</b><div class="meta">${esc(e.place)} · ${esc(e.period)}</div>${e.points && e.points.length ? `<ul>${e.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}</div>`).join("");
+  const chips = l => `<div class="chips">${l.map(x => `<span>${esc(x)}</span>`).join("")}</div>`;
+  const site = location.href.replace(/resume\.html.*$/, "");
+  document.getElementById("page").innerHTML = `
+    <header>
+      <div><h1>${esc(S.name)}</h1><div class="role">${esc(S.role)}</div></div>
+      <div class="contact">${[S.email, S.whatsapp && "+" + S.whatsapp, S.location, site.startsWith("http") && site].filter(Boolean).map(esc).join("<br>")}</div>
+    </header>
+    <div class="cols">
+      <div>
+        <section><h2>Profile</h2>${S.about.map(p => `<p>${esc(p)}</p>`).join("")}</section>
+        <section><h2>Experience</h2>${tl(S.experience)}</section>
+        <section><h2>Selected work</h2><ul class="work">${S.videos.slice(0, 8).map(v => `<li><b>${esc(v.title)}</b> — ${esc(v.client || "")}</li>`).join("")}</ul></section>
+      </div>
+      <div>
+        <section><h2>Skills</h2>${chips(S.skills)}</section>
+        <section><h2>Software</h2>${chips(S.tools)}</section>
+        <section><h2>Education</h2>${tl(S.education)}</section>
+        <section><h2>Languages</h2>${chips(S.languages)}</section>
+      </div>
+    </div>`;
+</script>
+</body>
+</html>
