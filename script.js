@@ -111,22 +111,19 @@
     $("lbInfo").innerHTML = v.title ? `<h3>${esc(v.title)}</h3><p>${esc(v.desc || "")}</p>` : "";
     lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    $("heroVideo").pause();
   }
   function closeVideo() {
     body.innerHTML = ""; lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = ""; $("heroVideo").play().catch(() => {});
+    document.body.style.overflow = "";
   }
   $("lbClose").onclick = closeVideo;
   lb.addEventListener("click", (e) => { if (e.target === lb) closeVideo(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape") closeVideo(); });
 
   // ---------- hero showreel ----------
-  const hv = $("heroVideo");
   if (S.showreel) {
-    hv.src = S.showreel;
     $("playReel").onclick = () => openVideo({ type: "file", src: S.showreel, ratio: "16:9", title: "Showreel" });
-  } else { hv.remove(); $("playReel").remove(); }
+  } else $("playReel").remove();
 
   // ---------- nav + reveal ----------
   const nav = document.querySelector(".nav");

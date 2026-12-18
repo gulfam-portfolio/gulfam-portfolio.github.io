@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -23,8 +23,8 @@
 </header>
 
 <section class="hero" id="top">
-  <video class="hero-bg" id="heroVideo" autoplay muted loop playsinline></video>
-  <div class="hero-shade"></div>
+  <canvas class="hero-bg" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-main">
   <div class="hero-inner">
     <p class="eyebrow" id="heroRole"></p>
     <h1 id="heroName"></h1>
@@ -34,6 +34,9 @@
       <a class="btn btn-ghost" href="#work">See my work</a>
     </div>
   </div>
+  <div id="heroMon" aria-hidden="true"></div>
+  </div>
+  <div id="heroTl" aria-hidden="true"></div>
   <div class="stats" id="stats"></div>
 </section>
 
@@ -104,7 +107,8 @@
   <div class="lb-info" id="lbInfo"></div>
 </div>
 
-<script src="data.js"></script>
-<script src="script.js"></script>
+<script src="data.js?v=2"></script>
+<script src="script.js?v=2"></script>
+<script src="hero.js?v=2"></script>
 </body>
 </html>

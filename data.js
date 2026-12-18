@@ -108,6 +108,14 @@ const SITE = {
       type: "file", src: "videos/tughlaq-doc.mp4", thumb: "thumbs/tughlaq-doc.jpg", featured: true,
       desc: "Long-form history film: chapter cards, archival textures, animated maps." },
 
+    { title: "Razia Sultan — Documentary", client: "History Unfold", category: "documentary", ratio: "16:9",
+      type: "file", src: "videos/razia-doc.mp4", thumb: "thumbs/razia-doc.jpg",
+      desc: "History film: miniature paintings, gold typography, story backgrounds." },
+
+    { title: "Parisiman — Delimitation Explained", client: "पड़ताल", category: "documentary", ratio: "16:9",
+      type: "file", src: "videos/parisiman-doc.mp4", thumb: "thumbs/parisiman-doc.jpg",
+      desc: "Political explainer: vintage look, animated text, maps and data." },
+
     { title: "PM Modi in Czechia", client: "Current Affairs Reel", category: "reels", ratio: "9:16",
       type: "file", src: "videos/reel-czechia.mp4", thumb: "thumbs/reel-czechia.jpg",
       desc: "Editorial paper-card look, presenter + motion cards." },
@@ -115,10 +123,6 @@ const SITE = {
     { title: "Copper Token Coins", client: "History Reel", category: "reels", ratio: "9:16",
       type: "file", src: "videos/reel-coins.mp4", thumb: "thumbs/reel-coins.jpg",
       desc: "Tughlaq's token currency explained in 60 seconds." },
-
-    { title: "Creator Motion Demo", client: "Samyak IAS", category: "motion", ratio: "9:16",
-      type: "file", src: "videos/motion-demo.mp4", thumb: "thumbs/motion-demo.jpg",
-      desc: "Creator footage with layered motion graphics." },
 
     { title: "History Unfold — Intro", client: "History Unfold", category: "reels", ratio: "9:16",
       type: "file", src: "videos/history-unfold.mp4", thumb: "thumbs/history-unfold.jpg",

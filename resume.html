@@ -33,7 +33,7 @@
 <body>
 <div class="bar"><a href="index.html">← Portfolio</a><button onclick="print()">Save as PDF / Print</button></div>
 <div class="page" id="page"></div>
-<script src="data.js"></script>
+<script src="data.js?v=2"></script>
 <script>
   const S = SITE, esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   document.title = `${S.name} — Resume`;
