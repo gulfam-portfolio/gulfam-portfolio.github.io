@@ -379,3 +379,78 @@ img,video{display:block;max-width:100%}
   .low{grid-template-columns:1fr;gap:44px}.lang{grid-template-columns:1fr 1fr}.edu>div{padding:16px}.edu em{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){.ph{animation:none;transform:translateX(38%)}}
+
+/* ================= PHONE: app jaisa design (laptop/PC par koi asar nahi) ================= */
+.tabbar,.who{display:none}
+@media (max-width:720px){
+  :root{--pad:18px;--bar:62px}
+  *{-webkit-tap-highlight-color:transparent}
+  body{padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom))}
+  .nav,.nav.scrolled{padding:calc(9px + env(safe-area-inset-top)) var(--pad) 9px}
+  .brand{font-size:24px}.nav-cta{padding:7px 16px;background:var(--accent);color:#111!important}
+
+  /* neeche ka menu */
+  .tabbar{position:fixed;inset:auto 0 0 0;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);height:calc(var(--bar) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(16,16,19,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:500;line-height:1;color:#a39e96}
+  .tabbar svg{width:23px;height:23px}
+  .tabbar a.on{color:var(--accent);font-weight:600}
+
+  /* pehli screen */
+  .hero{min-height:calc(100svh - var(--bar) - env(safe-area-inset-bottom));padding-top:84px;justify-content:space-between}
+  .hero-main{display:flex;flex-direction:column;justify-content:center}
+  .hero .eyebrow{font-size:12px;letter-spacing:.06em;white-space:nowrap}
+  .hero-main h1{margin:12px 0 16px}
+  .hero .hero-tag{font-size:17px}
+  .hero .hero-btns{flex-wrap:nowrap;gap:10px;margin-top:26px}
+  .hero .btn{flex:1;justify-content:center;padding:15px 8px}
+  .hero .stats{grid-template-columns:1fr 1fr;gap:0 14px;margin-top:26px;padding:8px 0 12px}
+  .stat{display:flex;align-items:center;gap:10px;padding:9px 0}
+  .stat b{font-size:32px;flex:none}
+  .stat span{font-size:13px;line-height:1.25;letter-spacing:0;text-transform:none}
+
+  /* hisse */
+  .section{padding:44px var(--pad);scroll-margin-top:40px}
+  .section-head{gap:12px;margin-bottom:22px;padding-bottom:14px}
+  .section-head h2{font-size:42px}.num{font-size:18px}
+  .filters{position:sticky;top:calc(54px + env(safe-area-inset-top));z-index:40;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 calc(-1*var(--pad)) 6px;padding:10px var(--pad);background:rgba(11,11,13,.94);scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters a{flex:none;padding:9px 15px;background:#17171b;line-height:1.4}
+  .filters a.on{background:var(--accent);border-color:var(--accent);color:#111;font-weight:600}.filters a.on b{color:#111}
+  .group{padding:34px 0;scroll-margin-top:calc(108px + env(safe-area-inset-top))}
+  .group:first-child{padding-top:16px}
+  .group-head h3{font-size:34px}.group-head{margin-bottom:16px}
+  .grid.row .card{flex-basis:62vw}
+  .card{transition:transform .15s}.card:active{transform:scale(.975)}
+  .card.featured h3{font-size:28px}
+
+  /* about */
+  .about{display:block}
+  .about-id{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+  .avatar{width:124px;flex:none}
+  .who{display:block}.who b{display:block;font:400 34px/1.05 var(--display);text-transform:uppercase}
+  .who span{display:block;margin-top:8px;font-size:15px;line-height:1.35;color:var(--accent);font-weight:500}
+  .about-text p{font-size:17px;margin-bottom:14px}
+  .services{grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+  .service{padding:16px}.service h4{font-size:17px;line-height:1.25;margin:8px 0 6px}.service p{font-size:14px;line-height:1.45}
+
+  /* resume */
+  .strip .in{padding:22px 0}.f{min-height:0}.kit{margin-top:40px}.tl,.apps{margin-bottom:38px}
+  .cv-btn:active{transform:scale(.98)}
+
+  /* contact */
+  .contact{padding-top:64px;padding-bottom:56px}
+  .contact-title{font-size:13.5vw;margin:14px 0 28px}
+  .contact-btns{flex-direction:column}.contact-btns .btn{justify-content:center;padding:17px;font-size:17px}
+  .foot{text-align:center;padding:20px var(--pad)}
+
+  /* video poori screen par */
+  .lightbox{background:#000;padding:0;overflow:hidden}
+  .lb-body video,.lb-body iframe{border-radius:0;max-width:100%}
+  .lb-body .r169{width:100%}
+  .lightbox.tall .lb-body{flex:1;min-height:0;align-items:center}
+  .lightbox.tall .lb-body .r916{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:contain}
+  .lb-info{padding:0 20px;margin-top:18px}
+  .lightbox.tall .lb-info{margin:0;padding:12px 18px calc(14px + env(safe-area-inset-bottom));text-align:left;width:100%}
+  .lightbox.tall .lb-info h3{font-size:17px}.lightbox.tall .lb-info p{line-height:1.4}
+  .lb-close{top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.6);font-size:20px;opacity:1}
+}

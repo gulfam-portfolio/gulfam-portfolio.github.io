@@ -17,6 +17,7 @@
 
   $("aboutText").innerHTML = S.about.map((p) => `<p>${esc(p)}</p>`).join("");
   $("avatar").innerHTML = S.photo ? `<img src="${esc(S.photo)}" alt="${esc(S.name)}">` : initials;
+  $("whoName").textContent = S.name; $("whoRole").textContent = S.role;
   $("services").innerHTML = S.services
     .map((s, i) => `<div class="service reveal"><i>0${i + 1}</i><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div>`).join("");
 
@@ -100,14 +101,18 @@
     $("lbInfo").innerHTML = v.title ? `<h3>${esc(v.title)}</h3><p>${esc(v.desc || "")}</p>` : "";
     lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    lb.classList.toggle("tall", r === "r916");
+    history.pushState({ video: 1 }, "");   // phone ka back button video band kare, website nahi
   }
   function closeVideo() {
     body.innerHTML = ""; lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
-  $("lbClose").onclick = closeVideo;
-  lb.addEventListener("click", (e) => { if (e.target === lb) closeVideo(); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape") closeVideo(); });
+  const leave = () => { if (!lb.classList.contains("open")) return; if (history.state && history.state.video) history.back(); else closeVideo(); };
+  addEventListener("popstate", () => { if (lb.classList.contains("open")) closeVideo(); });
+  $("lbClose").onclick = leave;
+  lb.addEventListener("click", (e) => { if (e.target === lb) leave(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") leave(); });
 
   // ---------- hero showreel ----------
   if (S.showreel) {
@@ -119,4 +124,21 @@
   addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 40), { passive: true });
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // ---------- phone: neeche ka menu aur work ke buttons apni jagah dikhayein ----------
+  const tabs = [...document.querySelectorAll("#tabbar a")], chips = [...document.querySelectorAll("#filters a")];
+  const at = (links, line) => { let on = null; links.forEach((a) => { const el = document.querySelector(a.hash); if (el && el.getBoundingClientRect().top <= line) on = a; }); return on; };
+  let lastChip = null, tick = 0;
+  const spy = () => {
+    tick = 0; if (innerWidth > 720) return;
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const t = end ? tabs[tabs.length - 1] : at(tabs, innerHeight * 0.4) || tabs[0], c = at(chips, 190) || chips[0];
+    tabs.forEach((a) => { a.classList.toggle("on", a === t); a === t ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+    if (c !== lastChip) {
+      lastChip = c; chips.forEach((a) => a.classList.toggle("on", a === c));
+      const box = $("filters"); box.scrollTo({ left: c.offsetLeft - (box.clientWidth - c.offsetWidth) / 2, behavior: "smooth" });
+    }
+  };
+  const ask = () => { if (!tick) tick = requestAnimationFrame(spy); };
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); spy();
 })();
