@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=46">
 </head>
 <body>
 
@@ -24,6 +24,7 @@
 
 <section class="hero" id="top">
   <canvas class="hero-bg" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-shade"></div>
   <div class="hero-main">
   <div class="hero-inner">
     <p class="eyebrow" id="heroRole"></p>
@@ -34,9 +35,7 @@
       <a class="btn btn-ghost" href="#work">See my work</a>
     </div>
   </div>
-  <div id="heroMon" aria-hidden="true"></div>
   </div>
-  <div id="heroTl" aria-hidden="true"></div>
   <div class="stats" id="stats"></div>
 </section>
 
@@ -45,14 +44,8 @@
     <span class="num">01</span>
     <h2>Selected Work</h2>
   </div>
-  <div class="filters" id="filters">
-    <button data-f="all" class="active">All</button>
-    <button data-f="reels">Reels</button>
-    <button data-f="documentary">Documentary</button>
-    <button data-f="motion">Motion Graphics</button>
-    <button data-f="ads">Promo & Ads</button>
-  </div>
-  <div class="grid" id="grid"></div>
+  <nav class="filters" id="filters" aria-label="Work types"></nav>
+  <div id="groups"></div>
 </section>
 
 <section class="section" id="about">
@@ -71,24 +64,13 @@
   <div class="section-head">
     <span class="num">03</span>
     <h2>Resume</h2>
-    <a class="btn btn-small" id="resumeBtn" target="_blank">Download resume ↓</a>
+    <a class="cv-btn" id="resumeBtn" href="resume.html" target="_blank" rel="noopener">
+      <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M3 0h24l13 13v34a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z" fill="#17110a"/><path d="M27 0l13 13H27z" fill="#8a6410"/><circle cx="12" cy="17" r="5" fill="#f5b627"/><path d="M8 29h24M8 35h24M8 41h15" stroke="#f5b627" stroke-width="3"/></svg>
+      <span><b>View my resume</b><small id="resumeNote">Click to open, print or save as PDF</small></span>
+      <i aria-hidden="true">→</i>
+    </a>
   </div>
-  <div class="resume">
-    <div>
-      <h3 class="col-title">Experience</h3>
-      <div class="timeline" id="experience"></div>
-      <h3 class="col-title">Education</h3>
-      <div class="timeline" id="education"></div>
-    </div>
-    <div>
-      <h3 class="col-title">Skills</h3>
-      <div class="chips" id="skills"></div>
-      <h3 class="col-title">Software</h3>
-      <div class="chips" id="tools"></div>
-      <h3 class="col-title">Languages</h3>
-      <div class="chips" id="languages"></div>
-    </div>
-  </div>
+  <div class="film" id="film"></div>
 </section>
 
 <section class="section contact" id="contact">
@@ -107,8 +89,9 @@
   <div class="lb-info" id="lbInfo"></div>
 </div>
 
-<script src="data.js?v=2"></script>
-<script src="script.js?v=2"></script>
-<script src="hero.js?v=2"></script>
+<script src="data.js?v=46"></script>
+<script src="resume-film.js?v=46"></script>
+<script src="script.js?v=46"></script>
+<script src="hero.js?v=46"></script>
 </body>
 </html>

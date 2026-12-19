@@ -20,23 +20,8 @@
   $("services").innerHTML = S.services
     .map((s, i) => `<div class="service reveal"><i>0${i + 1}</i><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div>`).join("");
 
-  const timeline = (list) => list.map((e) => `
-    <div class="t-item reveal">
-      <div class="t-period">${esc(e.period)}</div>
-      <h4>${esc(e.title)}</h4>
-      <div class="t-place">${esc(e.place)}</div>
-      ${e.points && e.points.length ? `<ul>${e.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
-    </div>`).join("");
-  $("experience").innerHTML = timeline(S.experience);
-  $("education").innerHTML = timeline(S.education);
-  const chips = (l) => l.map((x) => `<span>${esc(x)}</span>`).join("");
-  $("skills").innerHTML = chips(S.skills);
-  $("tools").innerHTML = chips(S.tools);
-  $("languages").innerHTML = chips(S.languages);
-
   const rb = $("resumeBtn");
-  if (S.resumePdf) { rb.href = S.resumePdf; rb.setAttribute("download", ""); }
-  else { rb.href = "resume.html"; rb.textContent = "Open printable resume ↗"; }
+  if (S.resumePdf) { rb.href = S.resumePdf; rb.setAttribute("download", ""); $("resumeNote").textContent = "Click to download the PDF"; }
 
   // ---------- contact ----------
   const links = [
@@ -53,20 +38,41 @@
   const ytId = (u) => (u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
   const driveId = (u) => (u.match(/\/d\/([\w-]+)/) || u.match(/id=([\w-]+)/) || [])[1];
   const thumbOf = (v) => v.thumb || (v.type === "youtube" && ytId(v.src) ? `https://i.ytimg.com/vi/${ytId(v.src)}/hqdefault.jpg` : "");
-  const labels = { reels: "Reel", documentary: "Documentary", motion: "Motion Graphics", ads: "Promo / Ad" };
 
-  // ---------- grid ----------
+  // ---------- work: har type ka alag hissa ----------
   const vids = [...S.videos].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-  $("grid").innerHTML = vids.map((v, i) => {
-    const wide = v.ratio === "16:9";
-    const cls = ["card", "reveal", wide ? "wide" : "", v.featured ? "featured" : ""].join(" ");
+  const cardHtml = (v) => {
+    const cls = ["card", "reveal", v.ratio === "16:9" ? "wide" : "", v.featured ? "featured" : ""].join(" ");
     const preview = v.type === "file" ? `<video class="media" muted loop playsinline preload="none" src="${esc(v.src)}"></video>` : "";
-    return `<article class="${cls}" data-i="${i}" data-cat="${esc(v.category)}">
+    return `<article class="${cls}" data-i="${vids.indexOf(v)}">
       <img class="media" loading="lazy" src="${esc(thumbOf(v))}" alt="${esc(v.title)}">
       ${preview}
       <div class="play">▶</div>
-      <div class="overlay"><span class="tag">${esc(labels[v.category] || v.category)}${v.client ? " · " + esc(v.client) : ""}</span><h3>${esc(v.title)}</h3></div>
+      <div class="overlay">${v.client ? `<span class="tag">${esc(v.client)}</span>` : ""}<h3>${esc(v.title)}</h3></div>
     </article>`;
+  };
+  const groups = S.sections.map((g) => ({ ...g, list: vids.filter((v) => v.category === g.id) })).filter((g) => g.list.length);
+  $("filters").innerHTML = groups.map((g) => `<a href="#work-${esc(g.id)}">${esc(g.title)} <b>${g.list.length}</b></a>`).join("");
+  // ek hi khadi video wala hissa "solo" hota hai: do solo saath-saath baithte hain
+  // 1 video + 3 video wale do hisse ek hi line me: chaaron card barabar
+  const tall = groups.filter((g) => g.list.every((v) => v.ratio !== "16:9")).map((g) => g.list.length);
+  const pair = tall.filter((n) => n === 1).length === 1 && tall.includes(3);
+  // 1 video (badi) + uske turant baad 6 video wala hissa (3 + 3)
+  const si = groups.findIndex((g) => g.list.length === 1 && g.list[0].ratio !== "16:9");
+  const next = groups[si + 1];
+  const six = si >= 0 && next && next.list.length === 6 && next.list.every((v) => v.ratio !== "16:9") ? next.id : "";
+  $("groups").innerHTML = groups.map((g) => {
+    const solo = g.list.length === 1 && g.list[0].ratio !== "16:9";
+    const one = g.list[0];
+    const note = solo ? `${one.points ? `<ul class="solo-points">${one.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+      <div class="solo-note"><b>${esc(one.title)}</b><span>${esc(one.desc || "")}</span>
+      <button class="btn btn-ghost" data-open="${vids.indexOf(one)}">▶ Watch video</button></div>` : "";
+    const duo = g.points && (g.list.length === 2 || g.list.length === 3) && g.list.every((v) => v.ratio !== "16:9");
+    const row = !solo && g.list.every((v) => v.ratio !== "16:9");
+    return `<section class="group${solo ? " solo" : ""}${duo ? " duo" : ""}${duo && g.list.length === 3 ? " trio" : ""}${duo && g.flip ? " flip" : ""}${six ? (solo ? " s1" : g.id === six ? " s6" : "") : ""}${pair && !six ? (solo ? " q1" : row && !duo && g.list.length === 3 ? " q3" : "") : ""}" id="work-${esc(g.id)}">
+      <div class="group-head"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>${note}${duo ? `<ul class="duo-points">${g.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}</div>
+      <div class="grid${row ? " row" : ""}${row && g.list.length === 9 ? " mix" : ""}${row && g.list.length === 6 ? " six" : ""}${g.list.length === 3 && g.list.every((v) => v.ratio === "16:9") ? " big3" : ""}" style="--n:${Math.min(5, Math.max(3, g.list.length))}">${g.list.map(cardHtml).join("")}</div>
+    </section>`;
   }).join("");
 
   // hover preview (desktop only)
@@ -80,24 +86,7 @@
     card.addEventListener("click", () => openVideo(vids[card.dataset.i]));
   });
 
-  // masonry: each card spans as many 4px rows as its height needs
-  function layout() {
-    document.querySelectorAll(".card:not(.hidden)").forEach((c) => {
-      c.style.gridRowEnd = "";
-      c.style.gridRowEnd = `span ${Math.ceil((c.getBoundingClientRect().height + 18) / 4)}`;
-    });
-  }
-  addEventListener("resize", layout);
-  addEventListener("load", layout);
-  layout();
-
-  // filters
-  $("filters").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    document.querySelectorAll("#filters button").forEach((x) => x.classList.toggle("active", x === b));
-    document.querySelectorAll(".card").forEach((c) => c.classList.toggle("hidden", b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f));
-    layout();
-  });
+  document.querySelectorAll("[data-open]").forEach((b) => { b.onclick = () => openVideo(vids[b.dataset.open]); });
 
   // ---------- lightbox ----------
   const lb = $("lightbox"), body = $("lbBody");

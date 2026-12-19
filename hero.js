@@ -1,4 +1,4 @@
-// Hero background: poora Premiere Pro jaisa workspace (still, koi motion nahi)
+// Hero background: blur Premiere Pro jaisi timeline (still, koi motion nahi)
 (function () {
   const cv = document.getElementById("heroCanvas"); if (!cv) return;
   const ctx = cv.getContext("2d");
@@ -19,7 +19,7 @@
   const PLAY = 59;
 
   const img = {};
-  ["monitor", "f1", "f2", "f3", "f4"].forEach((n) => { const i = new Image(); i.onload = draw; i.src = `images/hero/${n}.jpg`; img[n] = i; });
+  ["f1", "f2", "f3", "f4"].forEach((n) => { const i = new Image(); i.onload = draw; i.src = `images/hero/${n}.jpg`; img[n] = i; });
   const ready = (i) => i && i.complete && i.naturalWidth;
 
   const rect = (x, y, w, h, f) => { ctx.fillStyle = f; ctx.fillRect(x, y, w, h); };
@@ -65,19 +65,6 @@
     if (c.on) { rr(x + 0.75, y + 0.75, w - 1.5, h - 1.5, 4); ctx.strokeStyle = GOLD; ctx.lineWidth = 1.5; ctx.stroke(); }
   }
 
-  function monitor(x, y, w, h) {
-    rect(x, y, w, h, "#101012");
-    const ctl = 34, iw = Math.min(w, (h - ctl) * 16 / 9), ih = iw * 9 / 16, ix = x + (w - iw) / 2, iy = y + (h - ctl - ih) / 2;
-    if (ready(img.monitor)) ctx.drawImage(img.monitor, ix, iy, iw, ih);
-    const cy = y + h - ctl / 2, cx = x + w / 2;
-    rect(x, y + h - ctl, w, ctl, PANEL);
-    text("00:00:14:08", x + 12, cy, 11, BLUE, 600);
-    if (w > 330) text("00:01:20:00", x + w - 12, cy, 11, DIM, 500, "right");
-    ctx.fillStyle = "#e9e9ec"; ctx.beginPath(); ctx.moveTo(cx - 5, cy - 7); ctx.lineTo(cx + 7, cy); ctx.lineTo(cx - 5, cy + 7); ctx.fill();
-    ctx.fillStyle = DIM;
-    [[-1, cx - 26], [1, cx + 27]].forEach(([d, bx]) => { ctx.beginPath(); ctx.moveTo(bx - 4 * d, cy - 5); ctx.lineTo(bx + 4 * d, cy); ctx.lineTo(bx - 4 * d, cy + 5); ctx.fill(); ctx.fillRect(bx + 5 * d - 0.75, cy - 5, 1.5, 10); });
-  }
-
   function timeline(x0, y0, W, H) {
     const small = W < 500, left = small ? 42 : 92, rulerH = 30, foot = 8, span = W - left, top = y0 + rulerH, x = x0 + left;
     rect(x0, y0, W, H, "#131316");
@@ -105,21 +92,12 @@
     ctx.fillStyle = BLUE; ctx.beginPath(); ctx.moveTo(px - 6, top - 15); ctx.lineTo(px + 6, top - 15); ctx.lineTo(px + 6, top - 8); ctx.lineTo(px, top - 1); ctx.lineTo(px - 6, top - 8); ctx.fill();
   }
 
-  // monitor aur timeline ki jagah page ke khaali boxes (#heroMon, #heroTl) se aati hai
-  const mon = document.getElementById("heroMon"), tl = document.getElementById("heroTl");
-  function draw() {
-    const d = Math.min(Math.max(devicePixelRatio || 1, 1.5), 2.5), W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
+  function draw() {                              // blur aur halkapan style.css me hai
+    const d = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
     cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
-    const o = cv.getBoundingClientRect(), box = (el) => { const r = el.getBoundingClientRect(); return [r.left - o.left, r.top - o.top, r.width, r.height]; };
-    const m = box(mon), t = box(tl);
-    const g = ctx.createLinearGradient(0, 0, 0, t[1]); g.addColorStop(0, "#0b0b0d"); g.addColorStop(1, "#131316"); rect(0, 0, W, t[1], g);
-    const glow = ctx.createRadialGradient(m[0] + m[2] / 2, m[1] + m[3] / 2, 0, m[0] + m[2] / 2, m[1] + m[3] / 2, m[2] * 0.95);
-    glow.addColorStop(0, "rgba(245,182,39,.14)"); glow.addColorStop(1, "rgba(245,182,39,0)"); rect(0, 0, W, t[1], glow);
-    monitor(...m);
-    ctx.strokeStyle = "#2c2c32"; ctx.lineWidth = 1; ctx.strokeRect(m[0] + 0.5, m[1] + 0.5, m[2] - 1, m[3] - 1);
-    timeline(...t); rect(0, t[1], W, 1, "#34343b"); rect(0, t[1] + t[3], W, 1, "#26262c");
+    timeline(0, 0, W, H);
   }
-  const ro = new ResizeObserver(draw); [cv, mon, tl].forEach((e) => ro.observe(e));
+  new ResizeObserver(draw).observe(cv);
   if (document.fonts) document.fonts.ready.then(draw);
   draw();
 })();

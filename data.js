@@ -7,9 +7,9 @@ const SITE = {
   // ---------- Aapki details ----------
   name: "Gulfam Hasan",
   role: "Video Editor & Motion Graphics Designer",
-  tagline: "Voiceover, sound aur animation ko ek saath jod kar aisi videos jo log aakhri second tak dekhte hain.",
+  tagline: "Voiceover, sound and animation, cut together into videos people watch to the last second.",
   location: "Jaipur, Rajasthan",
-  photo: "images/me.jpg",
+  photo: "images/me-passport.jpg",
 
   // ---------- Contact ----------
   email: "Gulfamhasan5000@gmail.com",
@@ -31,20 +31,20 @@ const SITE = {
 
   // ---------- About ----------
   about: [
-    "Main ek video editor aur motion graphic designer hoon. Voiceover aur sound effects ko visuals ke saath jod kar story ko zyada asardaar banata hoon.",
-    "Audio ko dynamic animations ke saath sync karna meri khaasiyat hai — taaki video ek smooth aur immersive experience bane. Client ki zaroorat ke hisaab se high-quality, impactful videos deliver karta hoon."
+    "I'm a video editor and motion graphics designer. I bring voiceover, sound effects and visuals together to tell stories that hold people's attention.",
+    "My strength is timing: every animation moves with the audio, so the video feels smooth from the first second to the last. I start with what the client needs and deliver clean, high-quality work that makes an impact."
   ],
 
   services: [
-    { title: "Video Editing", text: "Reels, YouTube videos, short films — Premiere Pro me clean, fast-paced edits." },
-    { title: "Motion Graphics & VFX", text: "After Effects me animations, titles, maps aur visual effects." },
-    { title: "Color Grading", text: "Color correction aur grading se video ka mood aur look set karna." },
-    { title: "Audio Editing & Mixing", text: "Voiceover clean-up, SFX, music mix aur perfect sync." }
+    { title: "Video Editing", text: "Clean, fast-paced edits for reels, YouTube videos and short films." },
+    { title: "Motion Graphics", text: "Animated titles, maps and icons, made in After Effects." },
+    { title: "Color Grading", text: "Color correction and grading that set the mood and look of your video." },
+    { title: "Audio Editing & Mixing", text: "Voiceover clean-up, sound effects and music, mixed and in perfect sync." }
   ],
 
   // ---------- Resume ----------
   skills: [
-    "Video Editing", "Motion Graphics", "Visual Effects", "Color Grading",
+    "Video Editing", "Motion Graphics", "Color Grading",
     "Color Correction", "Audio Editing & Mixing", "Sound Design", "Voiceover Sync"
   ],
   tools: [
@@ -56,8 +56,8 @@ const SITE = {
       title: "Senior Video Editor",
       place: "Samyak — An Institute for Civil Services",
       points: [
-        "Corporate videos aur ads — Premiere Pro aur After Effects.",
-        "History documentaries, current-affairs reels aur coaching promo ads."
+        "Edit corporate videos and ads in Premiere Pro and After Effects.",
+        "Create history documentaries, current-affairs reels and coaching promos."
       ]
     },
     {
@@ -65,8 +65,8 @@ const SITE = {
       title: "Senior Video Editor",
       place: "Digital Gyaan Technology",
       points: [
-        "YouTube channel “Rajasthan Pravasi” ke liye video editing.",
-        "Multimedia production — 100+ promotional videos aur short films edit kiye."
+        "Edited videos for the YouTube channel “Rajasthan Pravasi”.",
+        "Edited 100+ promotional videos and short films."
       ]
     },
     {
@@ -97,55 +97,143 @@ const SITE = {
   //  3) Google Drive video → share "Anyone with the link" karke link do:
   //     { type: "drive", src: "https://drive.google.com/file/d/FILE_ID/view", thumb: "thumbs/naam.jpg", ... }
   //
-  // category: "reels" | "documentary" | "motion" | "ads"
+  // category: "documentary" | "ai" | "motion" | "type" | "ads" | "freelance" | "reels"  (neeche "sections" wale id)
   // ratio: "9:16" (vertical) ya "16:9" (horizontal)
   // featured: true → sabse upar bada dikhega
 
   showreel: "videos/showreel.mp4",
 
+  // Work ke alag-alag hisse. Order, naam aur line yahan se badlo. Khaali hissa apne aap chhup jaata hai.
+  sections: [
+    { id: "documentary", title: "Documentary", text: "Long-form films on history and politics. These are short excerpts." },
+    { id: "ai", title: "AI Reels", text: "Reels with an AI presenter, finished with editing and graphics." },
+    { id: "motion", title: "Motion Graphics", text: "Pure design and animation: maps, charts, text and characters." },
+    { id: "type", title: "Typography", text: "Text does the talking: every word moves with the voice.",
+      points: ["Hindi and English text animation", "Word-by-word reveals", "Highlights on key words", "Matching icons and characters"] },
+    { id: "ads", title: "Ads & Offers", text: "Promos and festival offers made for brands." },
+    { id: "freelance", title: "Freelance", text: "Jewelry product edits, app ads and gym promos.", flip: true,
+      points: ["Macro product shots", "Glow and light sweeps", "Fast, rhythmic cuts", "Glitch and split-screen transitions"] },
+    { id: "reels", title: "Reels", text: "Short vertical videos: history, politics, current affairs and promos." }
+  ],
+
   videos: [
-    { title: "Muhammad bin Tughlaq — Documentary", client: "History Unfold", category: "documentary", ratio: "16:9",
-      type: "file", src: "videos/tughlaq-doc.mp4", thumb: "thumbs/tughlaq-doc.jpg", featured: true,
-      desc: "Long-form history film: chapter cards, archival textures, animated maps." },
+    { title: "Rajasthan Vidhan Sabha 1962", client: "Samyak IAS · Part 3", category: "documentary", ratio: "16:9",
+      type: "file", src: "videos/vidhansabha-doc.mp4", thumb: "thumbs/vidhansabha-doc.jpg", featured: true,
+      desc: "Election history film: presenter, animated seat charts, maps and archival cards." },
 
-    { title: "Razia Sultan — Documentary", client: "History Unfold", category: "documentary", ratio: "16:9",
-      type: "file", src: "videos/razia-doc.mp4", thumb: "thumbs/razia-doc.jpg",
-      desc: "History film: miniature paintings, gold typography, story backgrounds." },
+    { title: "Rajasthan’s First Election 1952", client: "Samyak IAS", category: "documentary", ratio: "16:9",
+      type: "file", src: "videos/doc-pehla-chunav.mp4", thumb: "thumbs/doc-pehla-chunav.jpg",
+      desc: "How Rajasthan voted for the first time, told with archive photos and maps." },
 
-    { title: "Parisiman — Delimitation Explained", client: "पड़ताल", category: "documentary", ratio: "16:9",
-      type: "file", src: "videos/parisiman-doc.mp4", thumb: "thumbs/parisiman-doc.jpg",
-      desc: "Political explainer: vintage look, animated text, maps and data." },
+    { title: "The Swatantra Party Story", client: "Samyak IAS", category: "documentary", ratio: "16:9",
+      type: "file", src: "videos/doc-swatantra.mp4", thumb: "thumbs/doc-swatantra.jpg",
+      desc: "The rise and fall of the Swatantra Party, on paper textures with archive photos." },
 
-    { title: "PM Modi in Czechia", client: "Current Affairs Reel", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-czechia.mp4", thumb: "thumbs/reel-czechia.jpg",
+    { title: "PSI Seminar", client: "Samyak IAS", category: "type", ratio: "9:16",
+      type: "file", src: "videos/type-psi.mp4", thumb: "thumbs/type-psi-cover.jpg",
+      desc: "Bold Hindi text animation on yellow, with characters, calendar and clock." },
+
+    { title: "Civil Services Seminar", client: "Samyak IAS", category: "type", ratio: "9:16",
+      type: "file", src: "videos/type-civil-seminar.mp4", thumb: "thumbs/type-civil-seminar.jpg",
+      desc: "Seminar invite with moving Hindi and English titles, date card and venue." },
+
+    { title: "RAS Foundation Course", client: "Samyak IAS", category: "type", ratio: "9:16",
+      type: "file", src: "videos/type-ras-foundation.mp4", thumb: "thumbs/type-ras-foundation.jpg",
+      desc: "Text-led course promo: checklist, coupon tag and app screen." },
+
+    { title: "Samyak IAS Brand Film", client: "Samyak IAS", category: "ads", ratio: "16:9",
+      type: "file", src: "videos/ad-samyak-brand.mp4", thumb: "thumbs/ad-samyak-brand.jpg",
+      desc: "Full brand ad for the institute: results, faculty, campus and admissions." },
+
+    { title: "Samyak Gurukul", client: "Samyak IAS", category: "ads", ratio: "16:9",
+      type: "file", src: "videos/ad-gurukul.mp4", thumb: "thumbs/ad-gurukul.jpg",
+      desc: "Campus promo: photo-frame transitions, brush-stroke titles and contact screen." },
+
+    { title: "Happy Diwali — 50% Off", client: "Samyak IAS", category: "ads", ratio: "16:9",
+      type: "file", src: "videos/ad-diwali-offer.mp4", thumb: "thumbs/ad-diwali-offer.jpg",
+      desc: "Festival offer ad: gold sparkle title, discount reveal and app download screen." },
+
+    { title: "Deepawali Uphaar", client: "Samyak IAS", category: "ads", ratio: "16:9",
+      type: "file", src: "videos/ad-diwali-uphaar.mp4", thumb: "thumbs/ad-diwali-uphaar.jpg",
+      desc: "Diwali sale ad: Hindi gold lettering, coupon code and call to action." },
+
+    { title: "Miggz 187 Pendant", client: "Jewelry", category: "freelance", ratio: "9:16",
+      type: "file", src: "videos/free-miggz.mp4", thumb: "thumbs/free-miggz.jpg",
+      desc: "Custom gold pendant edit with glow, glitch and split-screen transitions." },
+
+    { title: "Anytime Fitness", client: "Gym Promo", category: "freelance", ratio: "9:16",
+      type: "file", src: "videos/free-fitness-clean.mp4", thumb: "thumbs/free-fitness-clean.jpg",
+      desc: "Gym promo for Jaipur: neon looks, workout shots and an animated logo." },
+
+    { title: "Chat Now", client: "Astro App", category: "freelance", ratio: "9:16",
+      type: "file", src: "videos/free-astro-chat.mp4", thumb: "thumbs/free-astro-chat-cover.jpg",
+      desc: "Astrology app ad: story hook, phone screen reveal and sticker titles." },
+
+    { title: "Should I Text?", client: "Astro App", category: "freelance", ratio: "9:16",
+      type: "file", src: "videos/free-astro-text-clean.mp4", thumb: "thumbs/free-astro-text-clean.jpg",
+      desc: "Astrology app ad told through an animated chat screen." },
+
+    { title: "Instant Answers", client: "Astro App", category: "freelance", ratio: "9:16",
+      type: "file", src: "videos/free-astro-questions-clean.mp4", thumb: "thumbs/free-astro-questions-clean.jpg",
+      desc: "Astrology app ad with photo cards, question bubbles and call to action." },
+
+    { title: "Diamond Jewelry", client: "Jewelry", category: "freelance", ratio: "9:16",
+      type: "file", src: "videos/free-diamonds.mp4", thumb: "thumbs/free-diamonds.jpg",
+      desc: "Pendant and necklace close-ups with light sweeps and sparkle." },
+
+    { title: "PM Modi in Czechia", client: "Current Affairs", category: "reels", ratio: "9:16",
+      type: "file", src: "videos/reel-czechia-full.mp4", thumb: "thumbs/reel-czechia.jpg",
       desc: "Editorial paper-card look, presenter + motion cards." },
 
-    { title: "Copper Token Coins", client: "History Reel", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-coins.mp4", thumb: "thumbs/reel-coins.jpg",
-      desc: "Tughlaq's token currency explained in 60 seconds." },
+    { title: "RAS Mains Seminar", client: "Samyak IAS", category: "reels", ratio: "9:16",
+      type: "file", src: "videos/reel-ras-seminar.mp4", thumb: "thumbs/reel-ras-seminar.jpg",
+      desc: "Seminar promo in black and gold: presenter, glowing titles and cinematic scenes." },
 
-    { title: "History Unfold — Intro", client: "History Unfold", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/history-unfold.mp4", thumb: "thumbs/history-unfold.jpg",
-      desc: "Channel intro reel with animated map sequence." },
+    { title: "Google Summer of Code", client: "Code Innings", category: "motion", ratio: "9:16",
+      type: "file", src: "videos/reel-gsoc.mp4", thumb: "thumbs/reel-gsoc.jpg",
+      desc: "Tech explainer: host, phone screens, step cards and fast cuts." },
 
-    { title: "RAS Mock Test — Bold", client: "Samyak IAS", category: "ads", ratio: "9:16",
+    { title: "The Delimitation Bill", client: "Samyak IAS", category: "reels", ratio: "9:16",
+      type: "file", src: "videos/reel-delimitation.mp4", thumb: "thumbs/reel-delimitation.jpg",
+      desc: "Current-affairs reel with an animated India map and seat charts." },
+
+    { title: "Garibi Hatao 1971", client: "Samyak IAS", category: "reels", ratio: "9:16",
+      type: "file", src: "videos/reel-garibi.mp4", thumb: "thumbs/reel-garibi.jpg",
+      desc: "Election history reel with archival photos and animated cards." },
+
+    { title: "Israel’s New Government", client: "Current Affairs", category: "motion", ratio: "9:16",
+      type: "file", src: "videos/reel-israel.mp4", thumb: "thumbs/reel-israel.jpg",
+      desc: "Editorial paper-card look with a live seat count, photos and presenter." },
+
+    { title: "RAS Mock Test — Cartoon", client: "Samyak IAS", category: "motion", ratio: "9:16",
+      type: "file", src: "videos/reel-papercut.mp4", thumb: "thumbs/reel-papercut.jpg",
+      desc: "Torn-paper text and an animated cartoon character." },
+
+    { title: "RAS Mains Workshop", client: "Samyak IAS", category: "reels", ratio: "9:16",
+      type: "file", src: "videos/reel-ras-workshop.mp4", thumb: "thumbs/reel-ras-workshop.jpg",
+      desc: "Workshop promo: red neon keywords, class footage and title cards." },
+
+    { title: "Swatantra Party 1959", client: "Samyak IAS", category: "reels", ratio: "9:16",
+      type: "file", src: "videos/reel-swatantra.mp4", thumb: "thumbs/reel-swatantra.jpg",
+      desc: "History reel: old photos, stamps and paper textures." },
+
+    { title: "The Bermuda Triangle", client: "Samyak IAS", category: "motion", ratio: "9:16",
+      type: "file", src: "videos/motion-bermuda.mp4", thumb: "thumbs/motion-bermuda.jpg",
+      desc: "Animated satellite map, glowing triangle, radar, ships and storm scenes." },
+
+    { title: "Strait of Hormuz", client: "Samyak IAS", category: "motion", ratio: "9:16",
+      type: "file", src: "videos/motion-hormuz.mp4", thumb: "thumbs/motion-hormuz.jpg",
+      desc: "Map animation: colored countries, oil routes and barrel counts." },
+
+    { title: "RAS Mock Test — Bold", client: "Samyak IAS", category: "motion", ratio: "9:16",
       type: "file", src: "videos/ras-bold.mp4", thumb: "thumbs/ras-bold.jpg",
-      desc: "Bold-typography coaching promo." },
+      desc: "Kinetic typography, gold icons and light animation.",
+      points: ["Kinetic typography", "Gold line icons", "Light animation", "Logo end screen"] },
 
-    { title: "Afghanpur Palace", client: "History Reel", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-afghanpur.mp4", thumb: "thumbs/reel-afghanpur.jpg",
-      desc: "Story reel with reconstructed scenes." },
-
-    { title: "RAS Promo Reel", client: "Samyak IAS", category: "ads", ratio: "9:16",
+    { title: "RAS Promo Reel", client: "Samyak IAS", category: "ai", ratio: "9:16",
       type: "file", src: "videos/ras-promo.mp4", thumb: "thumbs/ras-promo.jpg",
-      desc: "Coaching ad — teachers, offers, CTA." },
+      desc: "AI presenter, word-synced hooks, icons and CTA.",
+      points: ["AI presenter", "Word-synced text", "Animated icons", "QR code end screen"] },
 
-    { title: "Delhi to Daulatabad", client: "History Reel", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-daulatabad.mp4", thumb: "thumbs/reel-daulatabad.jpg",
-      desc: "Capital shift told with an animated route map." },
-
-    { title: "Subscribe End Card", client: "History Unfold", category: "motion", ratio: "16:9",
-      type: "file", src: "videos/endcard.mp4", thumb: "thumbs/endcard.jpg",
-      desc: "8-second like / share / subscribe animation." }
   ]
 };
