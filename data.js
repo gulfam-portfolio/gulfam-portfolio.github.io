@@ -189,6 +189,14 @@ const SITE = {
       type: "file", src: "videos/reel-ras-seminar.mp4", thumb: "thumbs/reel-ras-seminar.jpg",
       desc: "Seminar promo in black and gold: presenter, glowing titles and cinematic scenes." },
 
+    { title: "OTS Paper Collage", client: "Samyak IAS", category: "motion", ratio: "9:16",
+      type: "file", src: "videos/motion-ots-2.mp4", thumb: "thumbs/motion-ots-2.jpg",
+      desc: "Course launch in a cut-paper collage style: torn cards, halftone cut-outs and taped photos." },
+
+    { title: "RAS Mains 2026", client: "Samyak IAS", category: "motion", ratio: "9:16",
+      type: "file", src: "videos/motion-ots-1.mp4", thumb: "thumbs/motion-ots-1.jpg",
+      desc: "Course launch in red and yellow: bold titles, answer-sheet animation and counters." },
+
     { title: "Google Summer of Code", client: "Code Innings", category: "motion", ratio: "9:16",
       type: "file", src: "videos/reel-gsoc.mp4", thumb: "thumbs/reel-gsoc.jpg",
       desc: "Tech explainer: host, phone screens, step cards and fast cuts." },

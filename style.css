@@ -454,3 +454,10 @@ img,video{display:block;max-width:100%}
   .lightbox.tall .lb-info h3{font-size:17px}.lightbox.tall .lb-info p{line-height:1.4}
   .lb-close{top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.6);font-size:20px;opacity:1}
 }
+
+/* 1 badi + 8 videos (4 + 4) */
+@media (min-width:721px){
+  #groups:has(.s8){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .group.s6.s8{grid-column:span 4}
+  .group.s6.s8 .grid.row.six{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
