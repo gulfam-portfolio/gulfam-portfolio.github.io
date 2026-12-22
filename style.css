@@ -461,3 +461,6 @@ img,video{display:block;max-width:100%}
   .group.s6.s8{grid-column:span 4}
   .group.s6.s8 .grid.row.six{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* halke (kaagaz jaise) cover par bhi naam saaf padhe */
+.card.wide:not(.featured) .overlay{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.92))}

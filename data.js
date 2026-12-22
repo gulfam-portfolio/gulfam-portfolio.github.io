@@ -117,18 +117,6 @@ const SITE = {
   ],
 
   videos: [
-    { title: "Rajasthan Vidhan Sabha 1962", client: "Samyak IAS · Part 3", category: "documentary", ratio: "16:9",
-      type: "file", src: "videos/vidhansabha-doc.mp4", thumb: "thumbs/vidhansabha-doc.jpg", featured: true,
-      desc: "Election history film: presenter, animated seat charts, maps and archival cards." },
-
-    { title: "Rajasthan’s First Election 1952", client: "Samyak IAS", category: "documentary", ratio: "16:9",
-      type: "file", src: "videos/doc-pehla-chunav.mp4", thumb: "thumbs/doc-pehla-chunav.jpg",
-      desc: "How Rajasthan voted for the first time, told with archive photos and maps." },
-
-    { title: "The Swatantra Party Story", client: "Samyak IAS", category: "documentary", ratio: "16:9",
-      type: "file", src: "videos/doc-swatantra.mp4", thumb: "thumbs/doc-swatantra.jpg",
-      desc: "The rise and fall of the Swatantra Party, on paper textures with archive photos." },
-
     { title: "PSI Seminar", client: "Samyak IAS", category: "type", ratio: "9:16",
       type: "file", src: "videos/type-psi.mp4", thumb: "thumbs/type-psi-cover.jpg",
       desc: "Bold Hindi text animation on yellow, with characters, calendar and clock." },
