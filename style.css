@@ -464,3 +464,55 @@ img,video{display:block;max-width:100%}
 
 /* halke (kaagaz jaise) cover par bhi naam saaf padhe */
 .card.wide:not(.featured) .overlay{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.92))}
+
+/* ================= Sudhaar: Dec 2026 ================= */
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.nav nav a.on{opacity:1;color:var(--accent)}
+
+/* naam har cover par saaf padhe */
+.card:not(.featured) .overlay{background:linear-gradient(180deg,transparent 48%,rgba(0,0,0,.62) 74%,rgba(0,0,0,.94))}
+.card.wide:not(.featured) .overlay{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.92))}
+.card .tag{letter-spacing:.06em;font-size:12px}
+.card .len{font-size:13px;font-weight:500;color:#d9d4cb;margin-top:4px;font-variant-numeric:tabular-nums}
+
+/* AI Reels aur Motion Graphics ke naam ek hi line par */
+@media (min-width:721px){#groups>.s1:first-child+.s6{border-top:0;padding-top:14px}}
+
+/* pehli screen: daayin taraf asli kaam chalta hua */
+.hero-reels{display:none}
+@media (min-width:1001px){
+  .hero:has(.hero-reels){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto 1fr;column-gap:clamp(28px,3.5vw,64px);padding-bottom:30px}
+  .hero:has(.hero-reels) :is(.hero-main,.hero-inner){display:contents}
+  .hero:has(.hero-reels) :is(.eyebrow,h1,.hero-tag,.hero-btns,.stats){position:relative;z-index:2}
+  .hero:has(.hero-reels) :is(.eyebrow,h1){grid-column:1/-1}
+  .hero:has(.hero-reels) :is(.hero-tag,.hero-btns,.stats){grid-column:1}
+  .hero:has(.hero-reels) .stats{align-self:end;margin-top:26px;padding:0}
+  .hero:has(.hero-reels) .stat{padding:16px 12px 0 0}
+  .hero:has(.hero-reels) .stat span{font-size:14px;letter-spacing:0;text-transform:none}
+  .hero-reels{display:flex;gap:12px;position:relative;z-index:2;grid-column:2;grid-row:3/6;align-self:start}
+  .hero-reels button{position:relative;width:11.8vw;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--bg2);transition:transform .25s}
+  .hero-reels button:hover{transform:translateY(-5px)}
+  .hero-reels video{width:100%;height:100%;object-fit:cover}
+  .hero-reels span{position:absolute;inset:auto 0 0;padding:34px 12px 11px;text-align:left;font-size:14px;font-weight:600;line-height:1.25;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+}
+
+/* video player: aage aur peeche */
+.lb-go{position:absolute;z-index:3;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;transition:background .2s}
+.lb-go[hidden]{display:none}.lb-go svg{width:26px;height:26px}
+.lb-go.prev{left:24px}.lb-go.next{right:24px}
+.lb-go:hover{background:var(--accent);color:#111}.lb-go:disabled{opacity:.25;pointer-events:none}
+.lb-info small{font-size:14px;font-weight:500;color:var(--muted);margin-left:8px;white-space:nowrap}
+@media (max-width:720px){
+  .lb-go{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));width:46px;height:46px;margin:0}
+  .lb-go.prev{left:auto;right:68px}.lb-go.next{right:14px}
+  .lb-info,.lightbox.tall .lb-info{padding-right:130px}
+  .lightbox:not(.tall) .lb-info{text-align:left;width:100%}
+  .lb-info small{display:block;margin:2px 0 0;font-size:13px}
+}
+
+/* contact: email aur number saamne */
+.reach{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 34px;margin-top:30px}
+.reach button{font-size:clamp(17px,1.5vw,21px);font-weight:500;padding:8px 0}
+.reach span{display:inline-block;min-width:58px;margin-left:12px;font-size:14px;font-weight:600;color:var(--accent);text-align:left}
+.reach button:hover span{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:720px){.reach{flex-direction:column;align-items:center;gap:4px;margin-top:22px}.reach button{font-size:16px}}

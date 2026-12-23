@@ -99,9 +99,17 @@ const SITE = {
   //
   // category: "documentary" | "ai" | "motion" | "type" | "ads" | "freelance" | "reels"  (neeche "sections" wale id)
   // ratio: "9:16" (vertical) ya "16:9" (horizontal)
+  // len: "1:22" → video ki lambai (na likho to nahi dikhegi)
   // featured: true → sabse upar bada dikhega
 
   showreel: "videos/showreel.mp4",
+
+  // Pehli screen par (laptop/PC) chalne wali 3 chhoti jhalak. Click karne par "open" wali poori video khulti hai.
+  heroReels: [
+    { loop: "videos/loop-ots.mp4", open: "videos/motion-ots-2.mp4" },
+    { loop: "videos/loop-diamonds.mp4", open: "videos/free-diamonds.mp4" },
+    { loop: "videos/loop-bermuda.mp4", open: "videos/motion-bermuda.mp4" }
+  ],
 
   // Work ke alag-alag hisse. Order, naam aur line yahan se badlo. Khaali hissa apne aap chhup jaata hai.
   sections: [
@@ -118,116 +126,116 @@ const SITE = {
 
   videos: [
     { title: "PSI Seminar", client: "Samyak IAS", category: "type", ratio: "9:16",
-      type: "file", src: "videos/type-psi.mp4", thumb: "thumbs/type-psi-cover.jpg",
+      type: "file", src: "videos/type-psi.mp4", len: "0:24", thumb: "thumbs/type-psi-cover.jpg",
       desc: "Bold Hindi text animation on yellow, with characters, calendar and clock." },
 
     { title: "Civil Services Seminar", client: "Samyak IAS", category: "type", ratio: "9:16",
-      type: "file", src: "videos/type-civil-seminar.mp4", thumb: "thumbs/type-civil-seminar.jpg",
+      type: "file", src: "videos/type-civil-seminar.mp4", len: "0:31", thumb: "thumbs/type-civil-seminar.jpg",
       desc: "Seminar invite with moving Hindi and English titles, date card and venue." },
 
     { title: "RAS Foundation Course", client: "Samyak IAS", category: "type", ratio: "9:16",
-      type: "file", src: "videos/type-ras-foundation.mp4", thumb: "thumbs/type-ras-foundation.jpg",
+      type: "file", src: "videos/type-ras-foundation.mp4", len: "0:34", thumb: "thumbs/type-ras-foundation.jpg",
       desc: "Text-led course promo: checklist, coupon tag and app screen." },
 
     { title: "Samyak IAS Brand Film", client: "Samyak IAS", category: "ads", ratio: "16:9",
-      type: "file", src: "videos/ad-samyak-brand.mp4", thumb: "thumbs/ad-samyak-brand.jpg",
+      type: "file", src: "videos/ad-samyak-brand.mp4", len: "1:54", thumb: "thumbs/ad-samyak-brand.jpg",
       desc: "Full brand ad for the institute: results, faculty, campus and admissions." },
 
     { title: "Samyak Gurukul", client: "Samyak IAS", category: "ads", ratio: "16:9",
-      type: "file", src: "videos/ad-gurukul.mp4", thumb: "thumbs/ad-gurukul.jpg",
+      type: "file", src: "videos/ad-gurukul.mp4", len: "0:35", thumb: "thumbs/ad-gurukul.jpg",
       desc: "Campus promo: photo-frame transitions, brush-stroke titles and contact screen." },
 
     { title: "Happy Diwali — 50% Off", client: "Samyak IAS", category: "ads", ratio: "16:9",
-      type: "file", src: "videos/ad-diwali-offer.mp4", thumb: "thumbs/ad-diwali-offer.jpg",
+      type: "file", src: "videos/ad-diwali-offer.mp4", len: "0:28", thumb: "thumbs/ad-diwali-offer.jpg",
       desc: "Festival offer ad: gold sparkle title, discount reveal and app download screen." },
 
     { title: "Deepawali Uphaar", client: "Samyak IAS", category: "ads", ratio: "16:9",
-      type: "file", src: "videos/ad-diwali-uphaar.mp4", thumb: "thumbs/ad-diwali-uphaar.jpg",
+      type: "file", src: "videos/ad-diwali-uphaar.mp4", len: "0:19", thumb: "thumbs/ad-diwali-uphaar.jpg",
       desc: "Diwali sale ad: Hindi gold lettering, coupon code and call to action." },
 
     { title: "Miggz 187 Pendant", client: "Jewelry", category: "freelance", ratio: "9:16",
-      type: "file", src: "videos/free-miggz.mp4", thumb: "thumbs/free-miggz.jpg",
+      type: "file", src: "videos/free-miggz.mp4", len: "0:38", thumb: "thumbs/free-miggz.jpg",
       desc: "Custom gold pendant edit with glow, glitch and split-screen transitions." },
 
     { title: "Anytime Fitness", client: "Gym Promo", category: "freelance", ratio: "9:16",
-      type: "file", src: "videos/free-fitness-clean.mp4", thumb: "thumbs/free-fitness-clean.jpg",
+      type: "file", src: "videos/free-fitness-clean.mp4", len: "0:30", thumb: "thumbs/free-fitness-clean.jpg",
       desc: "Gym promo for Jaipur: neon looks, workout shots and an animated logo." },
 
     { title: "Chat Now", client: "Astro App", category: "freelance", ratio: "9:16",
-      type: "file", src: "videos/free-astro-chat.mp4", thumb: "thumbs/free-astro-chat-cover.jpg",
+      type: "file", src: "videos/free-astro-chat.mp4", len: "0:17", thumb: "thumbs/free-astro-chat-cover.jpg",
       desc: "Astrology app ad: story hook, phone screen reveal and sticker titles." },
 
     { title: "Should I Text?", client: "Astro App", category: "freelance", ratio: "9:16",
-      type: "file", src: "videos/free-astro-text-clean.mp4", thumb: "thumbs/free-astro-text-clean.jpg",
+      type: "file", src: "videos/free-astro-text-clean.mp4", len: "0:28", thumb: "thumbs/free-astro-text-clean.jpg",
       desc: "Astrology app ad told through an animated chat screen." },
 
     { title: "Instant Answers", client: "Astro App", category: "freelance", ratio: "9:16",
-      type: "file", src: "videos/free-astro-questions-clean.mp4", thumb: "thumbs/free-astro-questions-clean.jpg",
+      type: "file", src: "videos/free-astro-questions-clean.mp4", len: "0:20", thumb: "thumbs/free-astro-questions-clean.jpg",
       desc: "Astrology app ad with photo cards, question bubbles and call to action." },
 
     { title: "Diamond Jewelry", client: "Jewelry", category: "freelance", ratio: "9:16",
-      type: "file", src: "videos/free-diamonds.mp4", thumb: "thumbs/free-diamonds.jpg",
+      type: "file", src: "videos/free-diamonds.mp4", len: "0:25", thumb: "thumbs/free-diamonds.jpg",
       desc: "Pendant and necklace close-ups with light sweeps and sparkle." },
 
     { title: "PM Modi in Czechia", client: "Current Affairs", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-czechia-full.mp4", thumb: "thumbs/reel-czechia.jpg",
+      type: "file", src: "videos/reel-czechia-full.mp4", len: "1:48", thumb: "thumbs/reel-czechia.jpg",
       desc: "Editorial paper-card look, presenter + motion cards." },
 
     { title: "RAS Mains Seminar", client: "Samyak IAS", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-ras-seminar.mp4", thumb: "thumbs/reel-ras-seminar.jpg",
+      type: "file", src: "videos/reel-ras-seminar.mp4", len: "0:53", thumb: "thumbs/reel-ras-seminar.jpg",
       desc: "Seminar promo in black and gold: presenter, glowing titles and cinematic scenes." },
 
     { title: "OTS Paper Collage", client: "Samyak IAS", category: "motion", ratio: "9:16",
-      type: "file", src: "videos/motion-ots-2.mp4", thumb: "thumbs/motion-ots-2.jpg",
+      type: "file", src: "videos/motion-ots-2.mp4", len: "1:22", thumb: "thumbs/motion-ots-2.jpg",
       desc: "Course launch in a cut-paper collage style: torn cards, halftone cut-outs and taped photos." },
 
     { title: "RAS Mains 2026", client: "Samyak IAS", category: "motion", ratio: "9:16",
-      type: "file", src: "videos/motion-ots-1.mp4", thumb: "thumbs/motion-ots-1.jpg",
+      type: "file", src: "videos/motion-ots-1.mp4", len: "1:20", thumb: "thumbs/motion-ots-1.jpg",
       desc: "Course launch in red and yellow: bold titles, answer-sheet animation and counters." },
 
     { title: "Google Summer of Code", client: "Code Innings", category: "motion", ratio: "9:16",
-      type: "file", src: "videos/reel-gsoc.mp4", thumb: "thumbs/reel-gsoc.jpg",
+      type: "file", src: "videos/reel-gsoc.mp4", len: "0:33", thumb: "thumbs/reel-gsoc.jpg",
       desc: "Tech explainer: host, phone screens, step cards and fast cuts." },
 
     { title: "The Delimitation Bill", client: "Samyak IAS", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-delimitation.mp4", thumb: "thumbs/reel-delimitation.jpg",
+      type: "file", src: "videos/reel-delimitation.mp4", len: "1:05", thumb: "thumbs/reel-delimitation.jpg",
       desc: "Current-affairs reel with an animated India map and seat charts." },
 
     { title: "Garibi Hatao 1971", client: "Samyak IAS", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-garibi.mp4", thumb: "thumbs/reel-garibi.jpg",
+      type: "file", src: "videos/reel-garibi.mp4", len: "0:42", thumb: "thumbs/reel-garibi.jpg",
       desc: "Election history reel with archival photos and animated cards." },
 
     { title: "Israel’s New Government", client: "Current Affairs", category: "motion", ratio: "9:16",
-      type: "file", src: "videos/reel-israel.mp4", thumb: "thumbs/reel-israel.jpg",
+      type: "file", src: "videos/reel-israel.mp4", len: "2:12", thumb: "thumbs/reel-israel.jpg",
       desc: "Editorial paper-card look with a live seat count, photos and presenter." },
 
     { title: "RAS Mock Test — Cartoon", client: "Samyak IAS", category: "motion", ratio: "9:16",
-      type: "file", src: "videos/reel-papercut.mp4", thumb: "thumbs/reel-papercut.jpg",
+      type: "file", src: "videos/reel-papercut.mp4", len: "0:46", thumb: "thumbs/reel-papercut.jpg",
       desc: "Torn-paper text and an animated cartoon character." },
 
     { title: "RAS Mains Workshop", client: "Samyak IAS", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-ras-workshop.mp4", thumb: "thumbs/reel-ras-workshop.jpg",
+      type: "file", src: "videos/reel-ras-workshop.mp4", len: "1:02", thumb: "thumbs/reel-ras-workshop.jpg",
       desc: "Workshop promo: red neon keywords, class footage and title cards." },
 
     { title: "Swatantra Party 1959", client: "Samyak IAS", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-swatantra.mp4", thumb: "thumbs/reel-swatantra.jpg",
+      type: "file", src: "videos/reel-swatantra.mp4", len: "1:26", thumb: "thumbs/reel-swatantra.jpg",
       desc: "History reel: old photos, stamps and paper textures." },
 
     { title: "The Bermuda Triangle", client: "Samyak IAS", category: "motion", ratio: "9:16",
-      type: "file", src: "videos/motion-bermuda.mp4", thumb: "thumbs/motion-bermuda.jpg",
+      type: "file", src: "videos/motion-bermuda.mp4", len: "1:23", thumb: "thumbs/motion-bermuda.jpg",
       desc: "Animated satellite map, glowing triangle, radar, ships and storm scenes." },
 
     { title: "Strait of Hormuz", client: "Samyak IAS", category: "motion", ratio: "9:16",
-      type: "file", src: "videos/motion-hormuz.mp4", thumb: "thumbs/motion-hormuz.jpg",
+      type: "file", src: "videos/motion-hormuz.mp4", len: "1:24", thumb: "thumbs/motion-hormuz.jpg",
       desc: "Map animation: colored countries, oil routes and barrel counts." },
 
     { title: "RAS Mock Test — Bold", client: "Samyak IAS", category: "motion", ratio: "9:16",
-      type: "file", src: "videos/ras-bold.mp4", thumb: "thumbs/ras-bold.jpg",
+      type: "file", src: "videos/ras-bold.mp4", len: "0:46", thumb: "thumbs/ras-bold.jpg",
       desc: "Kinetic typography, gold icons and light animation.",
       points: ["Kinetic typography", "Gold line icons", "Light animation", "Logo end screen"] },
 
     { title: "RAS Promo Reel", client: "Samyak IAS", category: "ai", ratio: "9:16",
-      type: "file", src: "videos/ras-promo.mp4", thumb: "thumbs/ras-promo.jpg",
+      type: "file", src: "videos/ras-promo.mp4", len: "0:47", thumb: "thumbs/ras-promo.jpg",
       desc: "AI presenter, word-synced hooks, icons and CTA.",
       points: ["AI presenter", "Word-synced text", "Animated icons", "QR code end screen"] },
 

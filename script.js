@@ -27,13 +27,23 @@
   // ---------- contact ----------
   const links = [
     S.email && { label: "✉ Email me", href: `mailto:${S.email}`, primary: true },
-    S.whatsapp && { label: "WhatsApp", href: `https://wa.me/${S.whatsapp}` },
+    S.whatsapp && { label: "WhatsApp", href: `https://wa.me/${S.whatsapp}?text=${encodeURIComponent("Hi " + S.name.split(" ")[0] + ", I saw your portfolio and have a video project.")}` },
     S.instagram && { label: "Instagram", href: S.instagram },
     S.youtube && { label: "YouTube", href: S.youtube },
     S.linkedin && { label: "LinkedIn", href: S.linkedin }
   ].filter(Boolean);
   $("contactBtns").innerHTML = links
     .map((l) => `<a class="btn ${l.primary ? "btn-primary" : "btn-ghost"}" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
+
+  // email aur number saamne likhe hue, ek click me copy
+  const reach = [S.email, S.whatsapp && "+" + S.whatsapp.replace(/^(91)(\d{5})(\d{5})$/, "$1 $2 $3")].filter(Boolean);
+  $("reach").innerHTML = reach.map((t) => `<button data-copy="${esc(t)}" aria-label="Copy ${esc(t)}">${esc(t)}<span aria-live="polite">Copy</span></button>`).join("");
+  $("reach").querySelectorAll("button").forEach((b) => { b.onclick = async () => {
+    const s = b.querySelector("span");
+    try { await navigator.clipboard.writeText(b.dataset.copy); s.textContent = "Copied"; }
+    catch { const r = document.createRange(); r.selectNode(b.firstChild); getSelection().removeAllRanges(); getSelection().addRange(r); s.textContent = "Selected"; }
+    setTimeout(() => { s.textContent = "Copy"; }, 1800);
+  }; });
 
   // ---------- video helpers ----------
   const ytId = (u) => (u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
@@ -45,11 +55,11 @@
   const cardHtml = (v) => {
     const cls = ["card", "reveal", v.ratio === "16:9" ? "wide" : "", v.featured ? "featured" : ""].join(" ");
     const preview = v.type === "file" ? `<video class="media" muted loop playsinline preload="none" src="${esc(v.src)}"></video>` : "";
-    return `<article class="${cls}" data-i="${vids.indexOf(v)}">
+    return `<article class="${cls}" data-i="${vids.indexOf(v)}" role="button" tabindex="0" aria-label="Play ${esc(v.title)}">
       <img class="media" loading="lazy" src="${esc(thumbOf(v))}" alt="${esc(v.title)}">
       ${preview}
       <div class="play">▶</div>
-      <div class="overlay">${v.client ? `<span class="tag">${esc(v.client)}</span>` : ""}<h3>${esc(v.title)}</h3></div>
+      <div class="overlay">${v.client ? `<span class="tag">${esc(v.client)}</span>` : ""}<h3>${esc(v.title)}</h3>${v.len ? `<span class="len">${esc(v.len)}</span>` : ""}</div>
     </article>`;
   };
   const groups = S.sections.map((g) => ({ ...g, list: vids.filter((v) => v.category === g.id) })).filter((g) => g.list.length);
@@ -85,39 +95,66 @@
       card.addEventListener("mouseleave", () => { pv.pause(); card.classList.remove("playing"); });
     }
     card.addEventListener("click", () => openVideo(vids[card.dataset.i]));
+    card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openVideo(vids[card.dataset.i]); } });
   });
 
   document.querySelectorAll("[data-open]").forEach((b) => { b.onclick = () => openVideo(vids[b.dataset.open]); });
 
   // ---------- lightbox ----------
   const lb = $("lightbox"), body = $("lbBody");
+  let list = [], pos = 0, from = null;
+  const go = (d) => { const n = list[pos + d]; if (n) openVideo(n); };
   function openVideo(v) {
+    const again = lb.classList.contains("open");
+    if (!again) from = document.activeElement;
+    const g = groups.find((g) => g.list.includes(v)); list = g ? g.list : [v]; pos = list.indexOf(v);
+    $("lbPrev").hidden = list.length < 2; $("lbNext").hidden = list.length < 2;
+    $("lbPrev").disabled = pos === 0; $("lbNext").disabled = pos === list.length - 1;
     const r = v.ratio === "9:16" ? "r916" : "r169";
     let html = "";
     if (v.type === "youtube") html = `<iframe class="${r}" src="https://www.youtube.com/embed/${ytId(v.src)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
     else if (v.type === "drive") html = `<iframe class="${r}" src="https://drive.google.com/file/d/${driveId(v.src)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-    else html = `<video class="${r}" src="${esc(v.src)}" controls autoplay playsinline></video>`;
+    else html = `<video class="${r}" src="${esc(v.src)}" ${v.thumb ? `poster="${esc(v.thumb)}"` : ""} controls autoplay playsinline></video>`;
     body.innerHTML = html;
-    $("lbInfo").innerHTML = v.title ? `<h3>${esc(v.title)}</h3><p>${esc(v.desc || "")}</p>` : "";
+    $("lbInfo").innerHTML = v.title ? `<h3>${esc(v.title)}${g && list.length > 1 ? ` <small>${pos + 1} of ${list.length} in ${esc(g.title)}</small>` : ""}</h3><p>${esc(v.desc || "")}</p>` : "";
     lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     lb.classList.toggle("tall", r === "r916");
+    if (again) return;
+    $("lbClose").focus({ preventScroll: true });
     history.pushState({ video: 1 }, "");   // phone ka back button video band kare, website nahi
   }
   function closeVideo() {
     body.innerHTML = ""; lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    if (from) from.focus({ preventScroll: true });
   }
   const leave = () => { if (!lb.classList.contains("open")) return; if (history.state && history.state.video) history.back(); else closeVideo(); };
   addEventListener("popstate", () => { if (lb.classList.contains("open")) closeVideo(); });
-  $("lbClose").onclick = leave;
+  $("lbClose").onclick = leave; $("lbPrev").onclick = () => go(-1); $("lbNext").onclick = () => go(1);
   lb.addEventListener("click", (e) => { if (e.target === lb) leave(); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape") leave(); });
+  addEventListener("keydown", (e) => { 
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") leave();
+    if (e.target.tagName !== "VIDEO" && e.key === "ArrowLeft") go(-1);
+    if (e.target.tagName !== "VIDEO" && e.key === "ArrowRight") go(1);
+  });
 
   // ---------- hero showreel ----------
   if (S.showreel) {
     $("playReel").onclick = () => openVideo({ type: "file", src: S.showreel, ratio: "16:9", title: "Showreel" });
   } else $("playReel").remove();
+
+  // pehli screen ki 3 jhalak: sirf laptop/PC par load hoti hain, aur tabhi chalti hain jab dikh rahi hon
+  const hr = $("heroReels"), big = matchMedia("(min-width:1001px)"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const heroList = (S.heroReels || []).map((h) => ({ ...h, v: vids.find((v) => v.src === h.open) })).filter((h) => h.v);
+  const fillHero = () => {
+    if (!big.matches || hr.children.length || !heroList.length) return;
+    hr.innerHTML = heroList.map((h, i) => `<button data-h="${i}" aria-label="Play ${esc(h.v.title)}"><video muted loop playsinline poster="${esc(h.v.thumb)}" src="${esc(h.loop)}"></video><span>${esc(h.v.title)}</span></button>`).join("");
+    hr.querySelectorAll("button").forEach((b) => { b.onclick = () => openVideo(heroList[b.dataset.h].v); });
+    if (!still) new IntersectionObserver(([e]) => hr.querySelectorAll("video").forEach((x) => { x.muted = true; e.isIntersecting ? x.play().catch(() => {}) : x.pause(); })).observe(hr);
+  };
+  if (!heroList.length) hr.remove(); else { fillHero(); big.addEventListener("change", fillHero); }
 
   // ---------- nav + reveal ----------
   const nav = document.querySelector(".nav");
@@ -127,10 +164,13 @@
 
   // ---------- phone: neeche ka menu aur work ke buttons apni jagah dikhayein ----------
   const tabs = [...document.querySelectorAll("#tabbar a")], chips = [...document.querySelectorAll("#filters a")];
+  const tops = [...document.querySelectorAll(".nav nav a:not(.nav-cta)")];
   const at = (links, line) => { let on = null; links.forEach((a) => { const el = document.querySelector(a.hash); if (el && el.getBoundingClientRect().top <= line) on = a; }); return on; };
   let lastChip = null, tick = 0;
   const spy = () => {
-    tick = 0; if (innerWidth > 720) return;
+    tick = 0;
+    const cur = $("contact").getBoundingClientRect().top <= innerHeight * 0.4 ? null : at(tops, innerHeight * 0.4); tops.forEach((a) => a.classList.toggle("on", a === cur));
+    if (innerWidth > 720) return;
     const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
     const t = end ? tabs[tabs.length - 1] : at(tabs, innerHeight * 0.4) || tabs[0], c = at(chips, 190) || chips[0];
     tabs.forEach((a) => { a.classList.toggle("on", a === t); a === t ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
