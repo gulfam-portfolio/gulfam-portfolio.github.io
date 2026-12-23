@@ -18,8 +18,8 @@ const SITE = {
   youtube: "",
   linkedin: "",
 
-  // Resume PDF ka naam (original me ghar ka address hai, isliye online nahi dala). Khali "" karo to printable resume page khulega.
-  resumePdf: "",
+  // "Download PDF" button ki file. Ye resume.html se bani hai (ghar ka address nahi hai). Details badlo to PDF bhi dobara banani hogi.
+  resumePdf: "Gulfam-Hasan-Resume.pdf",
 
   // ---------- Numbers (hero ke neeche) ----------
   stats: [
@@ -104,7 +104,7 @@ const SITE = {
 
   showreel: "videos/showreel.mp4",
 
-  // Pehli screen par (laptop/PC) chalne wali 3 chhoti jhalak. Click karne par "open" wali poori video khulti hai.
+  // Pehli screen par (phone aur laptop dono) chalne wali 3 chhoti jhalak. Click karne par "open" wali poori video khulti hai.
   heroReels: [
     { loop: "videos/loop-ots.mp4", open: "videos/motion-ots-2.mp4" },
     { loop: "videos/loop-diamonds.mp4", open: "videos/free-diamonds.mp4" },
@@ -114,13 +114,13 @@ const SITE = {
   // Work ke alag-alag hisse. Order, naam aur line yahan se badlo. Khaali hissa apne aap chhup jaata hai.
   sections: [
     { id: "documentary", title: "Documentary", text: "Long-form films on history and politics. These are short excerpts." },
-    { id: "ai", title: "AI Reels", text: "Reels with an AI presenter, finished with editing and graphics." },
-    { id: "motion", title: "Motion Graphics", text: "Pure design and animation: maps, charts, text and characters." },
-    { id: "type", title: "Typography", text: "Text does the talking: every word moves with the voice.",
-      points: ["Hindi and English text animation", "Word-by-word reveals", "Highlights on key words", "Matching icons and characters"] },
-    { id: "ads", title: "Ads & Offers", text: "Promos and festival offers made for brands." },
     { id: "freelance", title: "Freelance", text: "Jewelry product edits, app ads and gym promos.", flip: true,
       points: ["Macro product shots", "Glow and light sweeps", "Fast, rhythmic cuts", "Glitch and split-screen transitions"] },
+    { id: "motion", title: "Motion Graphics", text: "Pure design and animation: maps, charts, text and characters." },
+    { id: "ads", title: "Ads & Offers", text: "Promos and festival offers made for brands." },
+    { id: "type", title: "Typography", text: "Text does the talking: every word moves with the voice.",
+      points: ["Hindi and English text animation", "Word-by-word reveals", "Highlights on key words", "Matching icons and characters"] },
+    { id: "ai", title: "AI Reels", text: "Reels with an AI presenter, finished with editing and graphics." },
     { id: "reels", title: "Reels", text: "Short vertical videos: history, politics, current affairs and promos." }
   ],
 
@@ -157,6 +157,10 @@ const SITE = {
       type: "file", src: "videos/free-miggz.mp4", len: "0:38", thumb: "thumbs/free-miggz.jpg",
       desc: "Custom gold pendant edit with glow, glitch and split-screen transitions." },
 
+    { title: "Diamond Jewelry", client: "Jewelry", category: "freelance", ratio: "9:16",
+      type: "file", src: "videos/free-diamonds.mp4", len: "0:25", thumb: "thumbs/free-diamonds.jpg",
+      desc: "Pendant and necklace close-ups with light sweeps and sparkle." },
+
     { title: "Anytime Fitness", client: "Gym Promo", category: "freelance", ratio: "9:16",
       type: "file", src: "videos/free-fitness-clean.mp4", len: "0:30", thumb: "thumbs/free-fitness-clean.jpg",
       desc: "Gym promo for Jaipur: neon looks, workout shots and an animated logo." },
@@ -172,10 +176,6 @@ const SITE = {
     { title: "Instant Answers", client: "Astro App", category: "freelance", ratio: "9:16",
       type: "file", src: "videos/free-astro-questions-clean.mp4", len: "0:20", thumb: "thumbs/free-astro-questions-clean.jpg",
       desc: "Astrology app ad with photo cards, question bubbles and call to action." },
-
-    { title: "Diamond Jewelry", client: "Jewelry", category: "freelance", ratio: "9:16",
-      type: "file", src: "videos/free-diamonds.mp4", len: "0:25", thumb: "thumbs/free-diamonds.jpg",
-      desc: "Pendant and necklace close-ups with light sweeps and sparkle." },
 
     { title: "PM Modi in Czechia", client: "Current Affairs", category: "reels", ratio: "9:16",
       type: "file", src: "videos/reel-czechia-full.mp4", len: "1:48", thumb: "thumbs/reel-czechia.jpg",

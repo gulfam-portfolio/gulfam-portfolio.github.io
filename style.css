@@ -300,12 +300,12 @@ img,video{display:block;max-width:100%}
 /* 6 khadi videos: dono side badi, beech me 4 chhoti */
 @media (min-width:721px){
   .grid.row.six{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .grid.row.six .card:first-child,.grid.row.six .card:last-child{grid-row:1/3;aspect-ratio:auto;height:100%}
+  .grid.row.six .card:first-child,.grid.row.six .card:nth-child(2){grid-row:1/3;aspect-ratio:auto;height:100%}
   .grid.row.six .card:first-child{grid-column:1/3}
-  .grid.row.six .card:last-child{grid-column:5/7}
-  .grid.row.six .card:not(:first-child):not(:last-child) .play{display:none}
-  .grid.row.six .card:not(:first-child):not(:last-child) .overlay{padding:14px}
-  .grid.row.six .card:not(:first-child):not(:last-child) h3{font-size:clamp(14px,1.4vw,19px);padding-right:0}
+  .grid.row.six .card:nth-child(2){grid-column:5/7}
+  .grid.row.six .card:nth-child(n+3) .play{display:none}
+  .grid.row.six .card:nth-child(n+3) .overlay{padding:14px}
+  .grid.row.six .card:nth-child(n+3) h3{font-size:clamp(14px,1.4vw,19px);padding-right:0}
 }
 
 /* naam + list, saath me 3 khadi videos */
@@ -516,3 +516,35 @@ img,video{display:block;max-width:100%}
 .reach span{display:inline-block;min-width:58px;margin-left:12px;font-size:14px;font-weight:600;color:var(--accent);text-align:left}
 .reach button:hover span{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:720px){.reach{flex-direction:column;align-items:center;gap:4px;margin-top:22px}.reach button{font-size:16px}}
+
+
+/* resume: PDF seedhe download */
+.cv-btn+.cv-pdf{display:flex;align-items:center;justify-content:center;gap:10px;align-self:stretch;padding:14px 22px;border:1px solid var(--accent);border-radius:12px;color:var(--accent);font-size:16px;font-weight:600;transition:background .2s,color .2s}
+.cv-pdf svg{width:22px;height:22px;flex:none}
+.cv-pdf:hover{background:var(--accent);color:#17110a}
+@media (max-width:760px){.cv-btn+.cv-pdf{width:100%;padding:17px}}
+
+/* phone aur tablet: naam ke theek neeche teen videos chalti hui */
+@media (max-width:1000px){
+  .hero:has(.hero-reels){justify-content:flex-start}
+  .hero:has(.hero-reels) :is(.hero-main,.hero-inner){display:contents}
+  .hero:has(.hero-reels) :is(.eyebrow,h1,.hero-tag,.hero-btns,.stats){position:relative;z-index:2}
+  .hero-reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative;z-index:2;order:1}
+  .hero-reels button{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--bg2)}
+  .hero-reels video{width:100%;height:100%;object-fit:cover}
+  .hero-reels span{position:absolute;inset:auto 0 0;padding:26px 8px 8px;text-align:left;font-size:12px;font-weight:600;line-height:1.25;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+  .hero:has(.hero-reels) .hero-btns{order:2;margin-top:16px}
+  .hero:has(.hero-reels) .hero-tag{order:3;margin-top:18px}
+  .hero:has(.hero-reels) .stats{order:4;margin-top:18px}
+}
+@media (max-width:720px){
+  .hero:has(.hero-reels){padding-top:72px}
+  .hero:has(.hero-reels) h1{font-size:min(28vw,14svh);line-height:1;margin:6px 0 12px}
+}
+@media (min-width:721px) and (max-width:1000px){
+  .hero-reels{gap:14px}.hero-reels button{border-radius:14px}
+  .hero-reels span{padding:40px 16px 14px;font-size:17px}
+}
+
+/* dono button barabar unchai */
+@media (min-width:761px){.cv-btn{align-self:stretch}}

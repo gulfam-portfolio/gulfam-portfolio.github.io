@@ -21,8 +21,7 @@
   $("services").innerHTML = S.services
     .map((s, i) => `<div class="service reveal"><i>0${i + 1}</i><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div>`).join("");
 
-  const rb = $("resumeBtn");
-  if (S.resumePdf) { rb.href = S.resumePdf; rb.setAttribute("download", ""); $("resumeNote").textContent = "Click to download the PDF"; }
+  if (S.resumePdf) $("resumePdf").href = S.resumePdf; else $("resumePdf").remove();
 
   // ---------- contact ----------
   const links = [
@@ -82,7 +81,7 @@
     const row = !solo && g.list.every((v) => v.ratio !== "16:9");
     return `<section class="group${solo ? " solo" : ""}${duo ? " duo" : ""}${duo && g.list.length === 3 ? " trio" : ""}${duo && g.flip ? " flip" : ""}${six ? (solo ? " s1" : g.id === six ? (g.list.length === 8 ? " s6 s8" : " s6") : "") : ""}${pair && !six ? (solo ? " q1" : row && !duo && g.list.length === 3 ? " q3" : "") : ""}" id="work-${esc(g.id)}">
       <div class="group-head"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>${note}${duo ? `<ul class="duo-points">${g.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}</div>
-      <div class="grid${row ? " row" : ""}${row && g.list.length === 9 ? " mix" : ""}${row && (g.list.length === 6 || (g.id === six && g.list.length === 8)) ? " six" : ""}${g.list.length === 3 && g.list.every((v) => v.ratio === "16:9") ? " big3" : ""}" style="--n:${Math.min(5, Math.max(3, g.list.length))}">${g.list.map(cardHtml).join("")}</div>
+      <div class="grid${row ? " row" : ""}${row && g.list.length === 9 ? " mix" : ""}${row && (g.list.length === 6 || (g.id === six && g.list.length === 8)) ? " six" : ""}${g.list.length === 3 && g.list.every((v) => v.ratio === "16:9") ? " big3" : ""}" style="--n:${g.list.length === 8 ? 4 : Math.min(5, Math.max(3, g.list.length))}">${g.list.map(cardHtml).join("")}</div>
     </section>`;
   }).join("");
 
@@ -145,16 +144,15 @@
     $("playReel").onclick = () => openVideo({ type: "file", src: S.showreel, ratio: "16:9", title: "Showreel" });
   } else $("playReel").remove();
 
-  // pehli screen ki 3 jhalak: sirf laptop/PC par load hoti hain, aur tabhi chalti hain jab dikh rahi hon
-  const hr = $("heroReels"), big = matchMedia("(min-width:1001px)"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  // pehli screen ki 3 jhalak: phone aur laptop dono par, aur tabhi chalti hain jab dikh rahi hon
+  const hr = $("heroReels"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const heroList = (S.heroReels || []).map((h) => ({ ...h, v: vids.find((v) => v.src === h.open) })).filter((h) => h.v);
   const fillHero = () => {
-    if (!big.matches || hr.children.length || !heroList.length) return;
     hr.innerHTML = heroList.map((h, i) => `<button data-h="${i}" aria-label="Play ${esc(h.v.title)}"><video muted loop playsinline poster="${esc(h.v.thumb)}" src="${esc(h.loop)}"></video><span>${esc(h.v.title)}</span></button>`).join("");
     hr.querySelectorAll("button").forEach((b) => { b.onclick = () => openVideo(heroList[b.dataset.h].v); });
     if (!still) new IntersectionObserver(([e]) => hr.querySelectorAll("video").forEach((x) => { x.muted = true; e.isIntersecting ? x.play().catch(() => {}) : x.pause(); })).observe(hr);
   };
-  if (!heroList.length) hr.remove(); else { fillHero(); big.addEventListener("change", fillHero); }
+  if (!heroList.length) hr.remove(); else fillHero();
 
   // ---------- nav + reveal ----------
   const nav = document.querySelector(".nav");
