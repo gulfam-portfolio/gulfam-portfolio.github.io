@@ -576,3 +576,20 @@ img,video{display:block;max-width:100%}
   .brief-end{display:block}.brief-end .btn{width:100%;justify-content:center;margin-top:14px}
 }
 @media (min-width:721px){.contact{padding-top:96px;padding-bottom:96px}}
+
+/* video player: "I want one like this" aur link */
+.lb-info{display:flex;align-items:center;justify-content:space-between;gap:28px;width:min(900px,100%);max-width:none;text-align:left}
+.lb-act{display:flex;gap:10px;flex:none}
+.lb-act .btn{white-space:nowrap;padding:12px 20px}
+.lb-act svg{width:19px;height:19px;flex:none}
+@media (max-width:720px){
+  .lb-info,.lightbox.tall .lb-info{display:block;padding-right:18px}
+  .lb-info:not(:empty){padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .lightbox:not(.tall) .lb-info{position:absolute;inset:auto 0 0;margin:0;padding-left:18px}
+  .lb-act{margin-top:12px;padding-right:108px;gap:8px}
+  .lb-act .btn{height:46px;padding:0 10px;font-size:14px}
+  .lb-act .btn-primary{flex:1;justify-content:center}
+  .lb-act .btn-ghost{width:46px;justify-content:center;padding:0}
+  .lb-act .btn-ghost span{display:none}
+  .lb-go.prev{right:66px}
+}

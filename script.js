@@ -118,6 +118,22 @@
   // ---------- lightbox ----------
   const lb = $("lightbox"), body = $("lbBody");
   let list = [], pos = 0, from = null;
+  // har video ka apna link: gulfam-portfolio.github.io/#v-naam (naam = file ka naam)
+  const REEL = S.showreel ? { type: "file", src: S.showreel, ratio: "16:9", title: "Showreel", reel: true } : null;
+  const slug = (v) => "v-" + (v.type === "youtube" ? ytId(v.src) : v.type === "drive" ? driveId(v.src) : v.src.split("/").pop().replace(/\.\w+$/, ""));
+  const linkOf = (v) => document.querySelector("link[rel=canonical]").href + "#" + slug(v);
+  const actions = (v) => {
+    const text = `Hi ${S.name.split(" ")[0]}, ${v.reel ? "I saw your showreel and have a video project." : `I want a video like “${v.title}”.`}\n${linkOf(v)}`;
+    return `<div class="lb-act">${S.whatsapp ? `<a class="btn btn-primary" href="https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${v.reel ? "Message me" : "I want one like this"}</a>` : ""}
+      <button class="btn btn-ghost" id="lbShare" aria-label="Share this video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3a4.500 4.500 0 0 0-6.400-6.400l-1 1M14 10a4.500 4.500 0 0 0-6.400 0l-3 3a4.500 4.500 0 0 0 6.400 6.400l1-1"/></svg><span aria-live="polite">Copy link</span></button></div>`;
+  };
+  // phone par share ka menu, laptop par link copy
+  async function share(v) {
+    const s = $("lbShare").querySelector("span"), url = linkOf(v);
+    if (navigator.share && matchMedia("(hover:none)").matches) { try { await navigator.share({ title: `${v.title} — ${S.name}`, url }); } catch {} return; }
+    try { await navigator.clipboard.writeText(url); s.textContent = "Copied"; setTimeout(() => { s.textContent = "Copy link"; }, 1800); }
+    catch { prompt("Copy this link", url); }
+  }
   const go = (d) => { const n = list[pos + d]; if (n) openVideo(n); };
   function openVideo(v) {
     const again = lb.classList.contains("open");
@@ -131,13 +147,14 @@
     else if (v.type === "drive") html = `<iframe class="${r}" src="https://drive.google.com/file/d/${driveId(v.src)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
     else html = `<video class="${r}" src="${esc(v.src)}" ${v.thumb ? `poster="${esc(v.thumb)}"` : ""} controls autoplay playsinline></video>`;
     body.innerHTML = html;
-    $("lbInfo").innerHTML = v.title ? `<h3>${esc(v.title)}${g && list.length > 1 ? ` <small>${pos + 1} of ${list.length} in ${esc(g.title)}</small>` : ""}</h3><p>${esc(v.desc || "")}</p>` : "";
+    $("lbInfo").innerHTML = v.title ? `<div class="lb-txt"><h3>${esc(v.title)}${g && list.length > 1 ? ` <small>${pos + 1} of ${list.length} in ${esc(g.title)}</small>` : ""}</h3>${v.desc ? `<p>${esc(v.desc)}</p>` : ""}</div>${actions(v)}` : "";
+    if ($("lbShare")) $("lbShare").onclick = () => share(v);
     lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     lb.classList.toggle("tall", r === "r916");
-    if (again) return;
+    if (again) { history.replaceState({ video: 1 }, "", "#" + slug(v)); return; }
     $("lbClose").focus({ preventScroll: true });
-    history.pushState({ video: 1 }, "");   // phone ka back button video band kare, website nahi
+    history.pushState({ video: 1 }, "", "#" + slug(v));   // phone ka back button video band kare, website nahi
   }
   function closeVideo() {
     body.innerHTML = ""; lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
@@ -157,7 +174,7 @@
 
   // ---------- hero showreel ----------
   if (S.showreel) {
-    $("playReel").onclick = () => openVideo({ type: "file", src: S.showreel, ratio: "16:9", title: "Showreel" });
+    $("playReel").onclick = () => openVideo(REEL);
   } else $("playReel").remove();
 
   // pehli screen ki 3 jhalak: phone aur laptop dono par, aur tabhi chalti hain jab dikh rahi hon
@@ -169,6 +186,11 @@
     if (!still) new IntersectionObserver(([e]) => hr.querySelectorAll("video").forEach((x) => { x.muted = true; e.isIntersecting ? x.play().catch(() => {}) : x.pause(); })).observe(hr);
   };
   if (!heroList.length) hr.remove(); else fillHero();
+
+  // kisi ne ek video ka link khola: wahi video saamne aaye
+  const asked = location.hash.startsWith("#v-") && [...vids, REEL].find((v) => v && "#" + slug(v) === decodeURIComponent(location.hash));
+  if (location.hash.startsWith("#v-")) history.replaceState(null, "", location.pathname + location.search);
+  if (asked) openVideo(asked);
 
   // ---------- nav + reveal ----------
   const nav = document.querySelector(".nav");
