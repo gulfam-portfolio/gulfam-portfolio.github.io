@@ -20,8 +20,16 @@
   $("aboutText").innerHTML = S.about.map((p) => `<p>${esc(p)}</p>`).join("");
   $("avatar").innerHTML = S.photo ? `<img loading="lazy" src="${esc(S.photo)}" alt="${esc(S.name)}">` : initials;
   $("whoName").textContent = S.name; $("whoRole").textContent = S.role;
-  $("services").innerHTML = S.services
-    .map((s, i) => `<div class="service reveal"><i>0${i + 1}</i><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div>`).join("");
+  // har kaam ke card me usi kaam ki jhalak, aur dabane par wahi videos. WAVE = showreel ki asli aawaz.
+  const WAVE = [52,62,59,72,98,74,63,77,64,72,75,49,74,65,74,100,76,64,80,65,57,86,57,60,62,61,93,78,68,74,61,58,81,58,53,72,62,80,97,71,76,72,63,86,65,67,73,65,71,96,72,66,66,42,27,12];
+  const wave = `<svg viewBox="0 0 ${WAVE.length * 6} 120" preserveAspectRatio="none" aria-hidden="true">${WAVE.map((h, i) => { const y = Math.max(4, (h - 40) * 0.88); return `<rect x="${i * 6 + 1}" y="${(60 - y).toFixed(1)}" width="3.6" height="${(y * 2).toFixed(1)}"/>`; }).join("")}</svg>`;
+  $("services").innerHTML = S.services.map((s) => {
+    const n = S.videos.filter((v) => v.category === s.work).length, reel = s.reel && S.showreel;
+    const pic = reel ? wave : s.image ? `<img loading="lazy" src="${esc(s.image)}" alt="" style="object-position:${esc(s.pos || "50% 50%")}">` : "";
+    const go = reel ? "Hear the showreel" : n ? `See ${n} video${n > 1 ? "s" : ""}` : "";
+    const tag = go ? "a" : "div", href = reel ? ' href="#v-showreel" data-reel' : n ? ` href="#work-${esc(s.work)}"` : "";
+    return `<${tag} class="service reveal"${href}>${pic ? `<span class="pic">${pic}</span>` : ""}<span class="in-s"><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p>${go ? `<b>${go}</b>` : ""}</span></${tag}>`;
+  }).join("");
 
   if (S.resumePdf) $("resumePdf").href = S.resumePdf; else $("resumePdf").remove();
 
@@ -175,6 +183,7 @@
   // ---------- hero showreel ----------
   if (S.showreel) {
     $("playReel").onclick = () => openVideo(REEL);
+    document.querySelectorAll("[data-reel]").forEach((a) => { a.onclick = (e) => { e.preventDefault(); openVideo(REEL); }; });
   } else $("playReel").remove();
 
   // pehli screen ki 3 jhalak: phone aur laptop dono par, aur tabhi chalti hain jab dikh rahi hon

@@ -45,11 +45,13 @@ const SITE = {
     "My strength is timing: every animation moves with the audio, so the video feels smooth from the first second to the last. I start with what the client needs and deliver clean, high-quality work that makes an impact."
   ],
 
+  // image = card ki photo, pos = photo ka kaunsa hissa dikhe, work = dabane par Work ka kaunsa hissa khule.
+  // reel: true = photo ki jagah showreel ki asli aawaz ki wave, dabane par showreel chalti hai.
   services: [
-    { title: "Video Editing", text: "Clean, fast-paced edits for reels, YouTube videos and short films." },
-    { title: "Motion Graphics", text: "Animated titles, maps and icons, made in After Effects." },
-    { title: "Color Grading", text: "Color correction and grading that set the mood and look of your video." },
-    { title: "Audio Editing & Mixing", text: "Voiceover clean-up, sound effects and music, mixed and in perfect sync." }
+    { title: "Video Editing", text: "Clean, fast-paced edits for reels, YouTube videos and short films.", image: "thumbs/reel-ras-seminar.webp", pos: "50% 52%", work: "reels" },
+    { title: "Motion Graphics", text: "Animated titles, maps and icons, made in After Effects.", image: "thumbs/motion-bermuda.webp", pos: "50% 36%", work: "motion" },
+    { title: "Color Grading", text: "Color correction and grading that set the mood and look of your video.", image: "thumbs/free-fitness-clean.webp", pos: "50% 32%", work: "freelance" },
+    { title: "Audio Editing & Mixing", text: "Voiceover clean-up, sound effects and music, mixed and in perfect sync.", reel: true }
   ],
 
   // ---------- Resume ----------
