@@ -679,3 +679,67 @@ a.service:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   .rt-rul span:nth-child(even){display:none}
 }
 .rt-v1 i:first-child,.rt-v1 i:last-child{background-color:#0b0b0d;background-size:contain;background-position:50%}
+
+/* video player laptop par: video + bagal me naam, buttons aur usi hisse ki baaki videos */
+.lb-meta,.lb-more{display:none}
+@media (min-width:1200px),(min-width:1000px) and (orientation:landscape){
+  .lightbox{background:#0b0b0d}
+  .lightbox:before{content:"";position:absolute;inset:-80px;z-index:-1;background:var(--poster) 50%/cover;filter:blur(60px) brightness(.24)}
+  .lightbox{overflow:hidden}
+}
+@media (min-width:1000px){
+  .lightbox.tall{flex-direction:row;gap:clamp(40px,4vw,72px);padding:32px 100px}
+  .tall .lb-body{width:auto;flex:none}
+  .tall .lb-body .r916{height:calc(100vh - 64px);max-height:none;border-radius:14px}
+  .tall .lb-info{flex-direction:column;align-items:stretch;justify-content:safe center;gap:26px;margin:0;flex:none;max-height:calc(100vh - 64px);overflow-y:auto}
+  .tall .lb-meta{display:flex;gap:14px;font-size:16px;margin-bottom:10px}.lb-meta b{font-weight:600;color:var(--accent)}.lb-meta span{color:#cfcac1}
+  .tall .lb-info h3{font:400 clamp(34px,3.2vw,56px)/1.12 var(--display);text-transform:uppercase}.tall .lb-info h3 small{display:none}
+  .tall .lb-info p{font-size:18px;line-height:1.5;color:#dad5cc;margin-top:12px}
+  .tall .lb-more{display:block;min-height:0}
+  .tall .lb-info{width:clamp(400px,34vw,560px)}
+}
+@media (min-width:1200px){
+  .lightbox:not(.tall){flex-direction:row;gap:32px;padding:32px}
+  .lightbox:not(.tall) .lb-body{width:auto;flex:none}
+  .lightbox:not(.tall) .lb-body .r169{width:min(calc(100vw - 456px),calc(84vh*16/9));max-width:none;max-height:none;border-radius:14px}
+  .lightbox:not(.tall) .lb-info{flex-direction:column;align-items:stretch;justify-content:safe center;gap:26px;margin:0;flex:none;max-height:calc(100vh - 64px);overflow-y:auto}
+  .lightbox:not(.tall) .lb-meta{display:flex;gap:14px;font-size:16px;margin-bottom:10px}.lb-meta b{font-weight:600;color:var(--accent)}.lb-meta span{color:#cfcac1}
+  .lightbox:not(.tall) .lb-info h3{font:400 clamp(34px,3.2vw,56px)/1.12 var(--display);text-transform:uppercase}.lightbox:not(.tall) .lb-info h3 small{display:none}
+  .lightbox:not(.tall) .lb-info p{font-size:18px;line-height:1.5;color:#dad5cc;margin-top:12px}
+  .lightbox:not(.tall) .lb-more{display:block;min-height:0}
+  .lightbox:not(.tall) .lb-info{width:360px}
+  .lightbox:not(.tall) .lb-go{display:none}
+}
+.lb-more h4{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:17px;font-weight:600;margin-bottom:12px}
+.lb-more h4 span{font-size:15px;font-weight:400;color:#cfcac1}
+.lb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lb-grid.c4{grid-template-columns:repeat(4,1fr)}.lb-grid.wide{grid-template-columns:repeat(2,1fr)}
+.lb-grid button{padding:0;border:0;border-radius:8px;overflow:hidden;background:#000;aspect-ratio:9/16;cursor:pointer;opacity:.72;transition:opacity .15s}
+.lb-grid.crop button{aspect-ratio:3/4}.lb-grid.wide button{aspect-ratio:16/9}
+.lb-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.lb-grid button:hover,.lb-grid button:focus-visible{opacity:1}
+.lb-grid button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.lb-grid [aria-current]{opacity:1;cursor:default}
+.lb-grid [aria-current] img{border-radius:8px;border:3px solid var(--accent)}
+@media (max-height:700px){.lb-grid button{aspect-ratio:1}.lb-grid.crop button{aspect-ratio:6/5}.lb-grid.wide button{aspect-ratio:16/9}}
+/* phone par chaudi (16:9) video: khaali jagah me naam aur baaki videos */
+@media (max-width:720px) and (min-height:600px){
+  .lightbox:not(.tall){justify-content:flex-start;padding-top:calc(70px + env(safe-area-inset-top))}
+  .lightbox:not(.tall) .lb-info{position:static;flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;margin-top:20px}
+  .lightbox:not(.tall) .lb-info h3{font-size:22px}
+  .lightbox:not(.tall) .lb-info p{font-size:16px;line-height:1.45;color:#cfcac1;margin-top:6px}
+  .lightbox:not(.tall) .lb-more{display:block;margin-top:24px}
+  .lightbox:not(.tall) .lb-more h4 span{display:none}
+  .lightbox:not(.tall) .lb-act{order:2;margin-top:auto;padding-top:16px}
+}
+@media (max-width:720px) and (max-height:760px){
+  .lightbox:not(.tall){padding-top:calc(60px + env(safe-area-inset-top))}
+  .lb-grid.crop button:nth-child(n+4),.lb-grid.wide [aria-current]{display:none}
+  .lb-grid.wide{grid-template-columns:repeat(3,1fr)}
+}
+/* phone aada ho to sirf video, poori screen par */
+@media (max-height:500px) and (orientation:landscape) and (max-width:999px){
+  .lightbox.tall,.lightbox:not(.tall){padding:0;background:#000;justify-content:center}.lightbox.tall .lb-info,.lightbox:not(.tall) .lb-info{display:none}
+  .lightbox .lb-go{top:50%;bottom:auto;margin-top:-23px;background:rgba(0,0,0,.55)}.lightbox .lb-go.prev{left:14px;right:auto}.lightbox .lb-go.next{right:14px}
+  .lightbox .lb-body .r169,.lightbox .lb-body .r916{width:auto;height:100vh;max-width:100%;max-height:100vh;border-radius:0}
+}

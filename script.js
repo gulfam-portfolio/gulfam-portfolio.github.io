@@ -127,7 +127,7 @@
   const lb = $("lightbox"), body = $("lbBody");
   let list = [], pos = 0, from = null;
   // har video ka apna link: gulfam-portfolio.github.io/#v-naam (naam = file ka naam)
-  const REEL = S.showreel ? { type: "file", src: S.showreel, ratio: "16:9", title: "Showreel", reel: true } : null;
+  const REEL = S.showreel ? { type: "file", src: S.showreel, ratio: "16:9", title: "Showreel", thumb: "images/reel/cover.webp", desc: "35 seconds of my work, cut to the beat.", reel: true } : null;
   const slug = (v) => "v-" + (v.type === "youtube" ? ytId(v.src) : v.type === "drive" ? driveId(v.src) : v.src.split("/").pop().replace(/\.\w+$/, ""));
   const linkOf = (v) => document.querySelector("link[rel=canonical]").href + "#" + slug(v);
   const actions = (v) => {
@@ -142,7 +142,16 @@
     try { await navigator.clipboard.writeText(url); s.textContent = "Copied"; setTimeout(() => { s.textContent = "Copy link"; }, 1800); }
     catch { prompt("Copy this link", url); }
   }
+  // laptop par video ke bagal me: usi hisse ki baaki videos (akeli video ya showreel ho to har hisse se ek)
+  const moreHtml = (v, g) => {
+    const own = list.length > 1, rest = groups.filter((x) => x !== g).map((x) => x.list.filter((y) => y.ratio !== "16:9"));
+    const show = own ? list : [0, 1].flatMap((n) => rest.map((l) => l[n])).filter(Boolean).slice(0, v.reel ? 6 : 3), wide = show.every((x) => x.ratio === "16:9");
+    return `<div class="lb-more"><h4>${own ? `More in ${esc(g.title)} <span>${pos + 1} of ${list.length}</span>` : "More work"}</h4>
+      <div class="lb-grid${wide ? " wide" : show.length === 8 ? " c4" : show.length > 3 ? " crop" : ""}">${show.map((x) => `<button data-v="${vids.indexOf(x)}" title="${esc(x.title)}" aria-label="${x === v ? "Now playing: " : "Play "}${esc(x.title)}"${x === v ? ' aria-current="true"' : ""}><img loading="lazy" src="${esc(x.thumb)}" alt=""></button>`).join("")}</div></div>`;
+  };
   const go = (d) => { const n = list[pos + d]; if (n) openVideo(n); };
+  // video khuli ho to Tab se peeche ki website par na jaaye
+  const behind = (off) => [...document.body.children].forEach((el) => { if (el !== lb && el.tagName !== "SCRIPT") el.inert = off; });
   function openVideo(v) {
     const again = lb.classList.contains("open");
     if (!again) from = document.activeElement;
@@ -155,18 +164,23 @@
     else if (v.type === "drive") html = `<iframe class="${r}" src="https://drive.google.com/file/d/${driveId(v.src)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
     else html = `<video class="${r}" src="${esc(v.src)}" ${v.thumb ? `poster="${esc(v.thumb)}"` : ""} controls autoplay playsinline></video>`;
     body.innerHTML = html;
-    $("lbInfo").innerHTML = v.title ? `<div class="lb-txt"><h3>${esc(v.title)}${g && list.length > 1 ? ` <small>${pos + 1} of ${list.length} in ${esc(g.title)}</small>` : ""}</h3>${v.desc ? `<p>${esc(v.desc)}</p>` : ""}</div>${actions(v)}` : "";
+    const inside = $("lbInfo").contains(document.activeElement);
+    $("lbInfo").innerHTML = v.title ? `<div class="lb-txt">${v.client ? `<div class="lb-meta"><b>${esc(v.client)}</b>${v.len ? `<span>${esc(v.len)}</span>` : ""}</div>` : ""}<h3>${esc(v.title)}${g && list.length > 1 ? ` <small>${pos + 1} of ${list.length} in ${esc(g.title)}</small>` : ""}</h3>${v.desc ? `<p>${esc(v.desc)}</p>` : ""}</div>${actions(v)}${moreHtml(v, g)}` : "";
+    $("lbInfo").querySelectorAll("[data-v]").forEach((b) => { b.onclick = () => { if (!b.hasAttribute("aria-current")) openVideo(vids[b.dataset.v]); }; });
+    lb.style.setProperty("--poster", v.thumb ? `url("${v.thumb}")` : "none");
     if ($("lbShare")) $("lbShare").onclick = () => share(v);
     lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     lb.classList.toggle("tall", r === "r916");
+    behind(true);
+    if (again && inside) $("lbInfo").querySelector("[aria-current]")?.focus({ preventScroll: true });
     if (again) { history.replaceState({ video: 1 }, "", "#" + slug(v)); return; }
     $("lbClose").focus({ preventScroll: true });
     history.pushState({ video: 1 }, "", "#" + slug(v));   // phone ka back button video band kare, website nahi
   }
   function closeVideo() {
     body.innerHTML = ""; lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    document.body.style.overflow = ""; behind(false);
     if (from) from.focus({ preventScroll: true });
   }
   const leave = () => { if (!lb.classList.contains("open")) return; if (history.state && history.state.video) history.back(); else closeVideo(); };
