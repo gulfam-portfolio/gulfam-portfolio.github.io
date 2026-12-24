@@ -115,6 +115,15 @@ const SITE = {
   // featured: true → sabse upar bada dikhega
 
   showreel: "videos/showreel.mp4",
+  // Showreel ka kaunsa hissa kis second par shuru hota hai. id = Work ka hissa.
+  reelLen: 35.27,
+  reelParts: [
+    { at: 2.65, id: "freelance" }, { at: 9.7, id: "motion" }, { at: 16.75, id: "ads" },
+    { at: 23.81, id: "type" }, { at: 27.33, id: "reels", end: 30.86 }
+  ],
+  // har shot ki shuruaat; photo images/reel/r00.webp se isi order me
+  reelCuts: [0, 2.65, 6.17, 9.7, 13.23, 16.75, 18.52, 20.28, 22.04, 23.81, 27.33, 30.86],
+  reelWave: [38,43,45,39,60,52,40,39,62,60,61,56,83,87,70,61,60,60,52,53,50,70,66,51,47,57,52,52,45,75,76,54,51,41,39,40,49,49,79,60,51,50,60,61,61,55,99,86,71,58,55,55,50,51,60,75,59,54,54,52,43,51,46,91,62,53,50,49,41,43,43,60,63,47,41,41,53,54,61,61,99,77,57,57,61,53,53,48,61,71,55,46,48,51,48,44,49,85,59,51,44,47,38,46,46,70,58,46,45,51,57,58,58,78,100,72,62,55,64,54,54,52,78,63,58,56,57,48,49,51,82,74,56,50,54,59,46,58,47,73,56,45,40,69,54,65,55,97,73,63,60,60,55,54,50,58,68,49,41,35,39,29,23,19,25,15,8,3],
 
   // Pehli screen par (phone aur laptop dono) chalne wali 3 chhoti jhalak. Click karne par "open" wali poori video khulti hai.
   heroReels: [

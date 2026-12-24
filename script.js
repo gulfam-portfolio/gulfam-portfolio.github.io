@@ -21,7 +21,7 @@
   $("avatar").innerHTML = S.photo ? `<img loading="lazy" src="${esc(S.photo)}" alt="${esc(S.name)}">` : initials;
   $("whoName").textContent = S.name; $("whoRole").textContent = S.role;
   // har kaam ke card me usi kaam ki jhalak, aur dabane par wahi videos. WAVE = showreel ki asli aawaz.
-  const WAVE = [52,62,59,72,98,74,63,77,64,72,75,49,74,65,74,100,76,64,80,65,57,86,57,60,62,61,93,78,68,74,61,58,81,58,53,72,62,80,97,71,76,72,63,86,65,67,73,65,71,96,72,66,66,42,27,12];
+  const WAVE = (S.reelWave || []).filter((_, i) => i % 3 === 0);
   const wave = `<svg viewBox="0 0 ${WAVE.length * 6} 120" preserveAspectRatio="none" aria-hidden="true">${WAVE.map((h, i) => { const y = Math.max(4, (h - 40) * 0.88); return `<rect x="${i * 6 + 1}" y="${(60 - y).toFixed(1)}" width="3.6" height="${(y * 2).toFixed(1)}"/>`; }).join("")}</svg>`;
   $("services").innerHTML = S.services.map((s) => {
     const n = S.videos.filter((v) => v.category === s.work).length, reel = s.reel && S.showreel;
@@ -185,6 +185,45 @@
     $("playReel").onclick = () => openVideo(REEL);
     document.querySelectorAll("[data-reel]").forEach((a) => { a.onclick = (e) => { e.preventDefault(); openVideo(REEL); }; });
   } else $("playReel").remove();
+
+  // ---------- showreel page par: neeche asli cuts ki timeline, jis hisse par dabao wahan se chale ----------
+  (() => {
+    const sec = $("showreel"), L = S.reelLen, cuts = S.reelCuts || [];
+    const parts = (S.reelParts || []).map((p) => ({ ...p, g: groups.find((g) => g.id === p.id) })).filter((p) => p.g);
+    if (!S.showreel || !L || !parts.length) { sec.remove(); return; }
+    parts.forEach((p, i) => { p.end = p.end || parts[i + 1].at; });
+    const pc = (t) => (t / L * 100).toFixed(3) + "%", clock = (t) => "0:" + String(Math.floor(t)).padStart(2, "0");
+    $("reelBox").innerHTML = `<video playsinline preload="none" src="${esc(S.showreel)}"></video><button id="reelStart" aria-label="Play showreel"><img loading="lazy" src="images/reel/cover.webp" alt=""><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>`;
+    $("reelTl").innerHTML = `<div class="rt-in">
+      <div class="rt-rul" aria-hidden="true">${[0, 5, 10, 15, 20, 25, 30].map((t) => `<span style="left:${pc(t)}">${clock(t)}</span>`).join("")}</div>
+      <div class="rt-v2">${parts.map((p, i) => `<button data-p="${i}" style="left:${pc(p.at)};width:${pc(p.end - p.at)}">${esc(p.g.title)}</button>`).join("")}</div>
+      <div class="rt-v1" aria-hidden="true">${cuts.map((t, i) => `<i data-f="images/reel/r${String(i).padStart(2, "0")}.webp" style="left:${pc(t)};width:${pc((cuts[i + 1] || L) - t)}"></i>`).join("")}</div>
+      <div class="rt-a1" aria-hidden="true"><svg viewBox="0 0 ${S.reelWave.length * 6} 100" preserveAspectRatio="none">${S.reelWave.map((h, i) => { const y = Math.max(2, h * 0.46); return `<rect x="${i * 6 + 1}" y="${(50 - y).toFixed(1)}" width="3.5" height="${(y * 2).toFixed(1)}"/>`; }).join("")}</svg></div>
+      <i class="rt-ph" aria-hidden="true"></i></div>`;
+    $("reelParts").innerHTML = parts.map((p, i) => `<button data-p="${i}"><b>${clock(p.at)}</b><span>${esc(p.g.title)}</span><small>${p.g.list.length} videos</small></button>`).join("");
+    const v = sec.querySelector("video"), ph = sec.querySelector(".rt-ph"), tl = sec.querySelector(".rt-in"), link = $("reelLink");
+    let on = -1, raf = 0;
+    link.textContent = `See all ${vids.length} videos`;
+    const paint = (t) => {
+      ph.style.left = pc(Math.min(t, L));
+      const k = parts.findIndex((p) => t >= p.at - 0.02 && t < p.end - 0.02);
+      if (k === on) return;
+      on = k; sec.querySelectorAll("[data-p]").forEach((b) => b.classList.toggle("on", +b.dataset.p === k));
+      if (k >= 0) { const g = parts[k].g, n = g.list.length; link.href = "#work-" + g.id; link.textContent = `See ${n} ${g.title} videos`; }
+    };
+    const loop = () => { paint(v.currentTime); raf = v.paused ? 0 : requestAnimationFrame(loop); };
+    // jab tak file ka naap nahi aata, seek yaad rakho
+    const seek = (t) => { paint(t); if (v.readyState) v.currentTime = t; else v.addEventListener("loadedmetadata", () => { v.currentTime = t; }, { once: true }); };
+    const start = () => { $("reelStart")?.remove(); v.controls = true; v.play().catch(() => {}); };
+    $("reelStart").onclick = () => { start(); v.focus({ preventScroll: true }); };
+    sec.querySelectorAll("[data-p]").forEach((b) => { b.onclick = () => { seek(parts[b.dataset.p].at + 0.04); start(); const r = v.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * 0.6) $("reelBox").scrollIntoView({ block: "center" }); }; });
+    tl.onclick = (e) => { if (e.target.closest("button")) return; const r = tl.getBoundingClientRect(); seek(Math.max(0, Math.min(L - 0.3, (e.clientX - r.left) / r.width * L))); start(); };
+    v.onplay = () => { if (!raf) loop(); }; v.onseeked = () => paint(v.currentTime);
+    new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); sec.querySelectorAll("[data-f]").forEach((i) => { i.style.backgroundImage = `url(${i.dataset.f})`; }); }, { rootMargin: "500px" }).observe(sec);
+    // screen se poora bahar jaaye ya koi doosri video khule to ruk jaaye
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); }).observe(sec);
+    new MutationObserver(() => { if ($("lightbox").classList.contains("open")) v.pause(); }).observe($("lightbox"), { attributeFilter: ["class"] });
+  })();
 
   // pehli screen ki 3 jhalak: phone aur laptop dono par, aur tabhi chalti hain jab dikh rahi hon
   const hr = $("heroReels"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
