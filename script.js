@@ -18,7 +18,7 @@
   if ((S.workedWith || []).length) $("workedList").innerHTML = S.workedWith.map((n) => `<li>${esc(n)}</li>`).join(""); else $("worked").remove();
 
   $("aboutText").innerHTML = S.about.map((p) => `<p>${esc(p)}</p>`).join("");
-  $("avatar").innerHTML = S.photo ? `<img src="${esc(S.photo)}" alt="${esc(S.name)}">` : initials;
+  $("avatar").innerHTML = S.photo ? `<img loading="lazy" src="${esc(S.photo)}" alt="${esc(S.name)}">` : initials;
   $("whoName").textContent = S.name; $("whoRole").textContent = S.role;
   $("services").innerHTML = S.services
     .map((s, i) => `<div class="service reveal"><i>0${i + 1}</i><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div>`).join("");

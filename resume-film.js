@@ -15,7 +15,7 @@
   const V = cut(vi), A = cut(au), F = [[4, 5], [5.6, 3.4], [5, 4], [1, 1]];
   const tracks = [...V.map((c, i) => ({ k: "v", n: "V" + (V.length - i), c })), ...A.map((c, i) => ({ k: "a", n: "A" + (i + 1), c }))].map((t, i) => ({ ...t, f: F[i % 4] }));
   const wave = (n) => { let d = ""; for (let i = 0; i < 160; i++) { const h = 3 + 15 * Math.abs(Math.sin(i * .37 + n) * Math.sin(i * .11 + n * 2) * Math.cos(i * 1.7)); d += `M${i * 5 + 2} ${(20 - h).toFixed(1)}V${(20 + h).toFixed(1)}`; } return `<svg viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`; };
-  const clip = (t, k, f) => { const p = PIC.find((x) => t.includes(x[0])); return `<div class="c" style="flex:${f} 1 0${k === "v" && p ? `;--p:url(thumbs/${p[1]}.jpg)` : ""}">${k === "a" ? wave(t.length) : ""}<span>${esc(t)}</span></div>`; };
+  const clip = (t, k, f) => { const p = PIC.find((x) => t.includes(x[0])); return `<div class="c" style="flex:${f} 1 0${k === "v" && p ? `;--p:url(thumbs/${p[1]}.webp)` : ""}">${k === "a" ? wave(t.length) : ""}<span>${esc(t)}</span></div>`; };
 
   document.getElementById("film").innerHTML = `
     <div class="strip"><div class="in"><div class="holes"></div><div class="fr">${story.map((x, i) => {
