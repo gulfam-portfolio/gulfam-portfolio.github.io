@@ -29,6 +29,16 @@ const SITE = {
     { value: "4",   label: "Pro tools mastered" }
   ],
 
+  // Jin ke saath kaam kiya (Resume wali companies). Pehli screen ke neeche dikhte hain.
+  workedWith: ["Samyak IAS", "Digital Gyaan", "Sadhna News", "Khabar Vision", "Kairab", "Onepixel"],
+
+  // Contact me client ye chunta hai, phir WhatsApp me likha hua message khulta hai.
+  brief: [
+    { id: "type", label: "What do you need?", options: ["Reel", "Ad or promo", "Motion graphics", "Product video", "YouTube video", "Documentary"] },
+    { id: "length", label: "How long?", options: ["Under 30 sec", "30–60 sec", "1–3 min", "Longer"] },
+    { id: "footage", label: "Do you have footage?", options: ["Yes, it's ready", "Some of it", "No, start from scratch"] }
+  ],
+
   // ---------- About ----------
   about: [
     "I'm a video editor and motion graphics designer. I bring voiceover, sound effects and visuals together to tell stories that hold people's attention.",

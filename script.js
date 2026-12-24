@@ -15,6 +15,8 @@
   $("stats").innerHTML = S.stats.map((s) => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
   if (!S.stats.length) $("stats").remove();
 
+  if ((S.workedWith || []).length) $("workedList").innerHTML = S.workedWith.map((n) => `<li>${esc(n)}</li>`).join(""); else $("worked").remove();
+
   $("aboutText").innerHTML = S.about.map((p) => `<p>${esc(p)}</p>`).join("");
   $("avatar").innerHTML = S.photo ? `<img src="${esc(S.photo)}" alt="${esc(S.name)}">` : initials;
   $("whoName").textContent = S.name; $("whoRole").textContent = S.role;
@@ -24,15 +26,29 @@
   if (S.resumePdf) $("resumePdf").href = S.resumePdf; else $("resumePdf").remove();
 
   // ---------- contact ----------
+  const hasBrief = S.whatsapp && (S.brief || []).length;
   const links = [
-    S.email && { label: "✉ Email me", href: `mailto:${S.email}`, primary: true },
-    S.whatsapp && { label: "WhatsApp", href: `https://wa.me/${S.whatsapp}?text=${encodeURIComponent("Hi " + S.name.split(" ")[0] + ", I saw your portfolio and have a video project.")}` },
+    S.email && { label: "✉ Email me", href: `mailto:${S.email}`, primary: !hasBrief },
+    S.whatsapp && !hasBrief && { label: "WhatsApp", href: `https://wa.me/${S.whatsapp}?text=${encodeURIComponent("Hi " + S.name.split(" ")[0] + ", I saw your portfolio and have a video project.")}` },
     S.instagram && { label: "Instagram", href: S.instagram },
     S.youtube && { label: "YouTube", href: S.youtube },
     S.linkedin && { label: "LinkedIn", href: S.linkedin }
   ].filter(Boolean);
   $("contactBtns").innerHTML = links
     .map((l) => `<a class="btn ${l.primary ? "btn-primary" : "btn-ghost"}" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
+
+  // client 3 cheezein chunta hai, WhatsApp me message likha hua milta hai (kuch bhi yahan save nahi hota)
+  const bf = $("brief");
+  if (!hasBrief) bf.remove(); else {
+    bf.innerHTML = S.brief.map((q) => `<fieldset><legend>${esc(q.label)}</legend><div>${q.options.map((o) => `<label><input type="radio" name="${esc(q.id)}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}</div></fieldset>`).join("")
+      + `<div class="brief-end"><p id="briefMsg" aria-live="polite"></p><button class="btn btn-primary" type="submit">Send on WhatsApp</button></div>`;
+    const SAY = { type: "Video", length: "Length", footage: "Footage" };
+    const msg = () => { const d = new FormData(bf), rows = S.brief.filter((q) => d.get(q.id)).map((q) => `${SAY[q.id] || q.label}: ${d.get(q.id)}`);
+      return `Hi ${S.name.split(" ")[0]}, I saw your portfolio and have a video project.${rows.length ? "\n" + rows.join("\n") : ""}`; };
+    const show = () => { $("briefMsg").textContent = msg(); };
+    bf.addEventListener("change", show); show();
+    bf.addEventListener("submit", (e) => { e.preventDefault(); window.open(`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg())}`, "_blank", "noopener"); });
+  }
 
   // email aur number saamne likhe hue, ek click me copy
   const reach = [S.email, S.whatsapp && "+" + S.whatsapp.replace(/^(91)(\d{5})(\d{5})$/, "$1 $2 $3")].filter(Boolean);
