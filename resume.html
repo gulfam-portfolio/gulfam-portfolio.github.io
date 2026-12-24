@@ -37,6 +37,7 @@
   .job p{font-size:16px}.job ul{margin-top:9px;font-size:15.5px}.job li{padding:4px 0}
   .r p{line-height:1.6}.r section:first-child p{font-size:14.5px}
   @page{size:A4;margin:0}
+  @media (max-width:600px){.bar{flex-wrap:nowrap;padding:14px 12px}.bar a{flex:1;text-align:center;white-space:nowrap}.bar .pr{display:none}}
   @media print{body{background:#fff}.bar{display:none}.page{margin:0}}
   @media screen and (max-width:820px){
     .top b{font-size:16px}.job p,.job ul,.r section:first-child p{font-size:15px}
@@ -48,9 +49,9 @@
 </style>
 </head>
 <body>
-<div class="bar"><a href="index.html">← Portfolio</a><a class="dl" href="Gulfam-Hasan-Resume.pdf" download>Download PDF</a><a href="javascript:print()">Print</a></div>
+<div class="bar"><a href="index.html">← Portfolio</a><a class="dl" href="Gulfam-Hasan-Resume.pdf" download>Download PDF</a><a class="pr" href="javascript:print()">Print</a></div>
 <div class="page" id="page"></div>
-<script src="data.js?v=59"></script>
+<script src="data.js?v=60"></script>
 <script>
   // Saari likhai data.js se aati hai.
   const S = SITE, esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

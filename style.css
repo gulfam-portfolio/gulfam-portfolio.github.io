@@ -610,3 +610,20 @@ a.service:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   .service h4{font-size:21px;margin:0 0 8px}.service p{font-size:14px;margin-bottom:14px}.service b{font-size:14.5px}
 }
 @media (prefers-reduced-motion:reduce){.service .pic img{transition:none}a.service:hover .pic img{transform:none}}
+
+/* phone: resume ki film khadi hai, chaaron kaam ek saath dikhte hain (swipe nahi, khaali jagah nahi) */
+@media (max-width:760px){
+  .strip{overflow:visible;scroll-snap-type:none}
+  .strip .in{width:auto;padding:20px 30px;position:relative}
+  .strip .holes{position:absolute;top:0;bottom:0;left:8px;width:14px;height:auto;background:repeating-linear-gradient(180deg,transparent 0 9px,#e9e3d6 9px 27px,transparent 27px 36px)}
+  .strip .fr~.holes{left:auto;right:8px}
+  .fr{grid-template-columns:1fr;gap:12px;margin:0;padding:0}.f{min-height:0}
+  .f .clap{height:14px;background:repeating-linear-gradient(115deg,#f2efe9 0 14px,#111 14px 28px)}
+  .f .b{display:grid;grid-template-columns:86px 1fr;column-gap:14px;align-content:start;padding:14px 16px 16px}
+  .f .sc{grid-column:1/-1;margin:0 0 6px}
+  .f .y{grid-row:2/4;font-size:46px;line-height:1;margin:0}
+  .f h3{margin:0 0 4px;font-size:18px;line-height:1.25}
+  .f .pl{font-size:14.5px}
+  .f ul{grid-column:1/-1;margin-top:14px}
+  .f li{font-size:15px}
+}
