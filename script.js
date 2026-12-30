@@ -105,7 +105,7 @@
     const row = !solo && g.list.every((v) => v.ratio !== "16:9");
     return `<section class="group${solo ? " solo" : ""}${duo ? " duo" : ""}${duo && g.list.length === 3 ? " trio" : ""}${duo && g.flip ? " flip" : ""}${six ? (solo ? " s1" : g.id === six ? (g.list.length === 8 ? " s6 s8" : " s6") : "") : ""}${pair && !six ? (solo ? " q1" : row && !duo && g.list.length === 3 ? " q3" : "") : ""}" id="work-${esc(g.id)}">
       <div class="group-head"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p>${note}${duo ? `<ul class="duo-points">${g.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}</div>
-      <div class="grid${row ? " row" : ""}${row && g.list.length === 9 ? " mix" : ""}${row && (g.list.length === 6 || (g.id === six && g.list.length === 8)) ? " six" : ""}${g.list.length === 3 && g.list.every((v) => v.ratio === "16:9") ? " big3" : ""}" style="--n:${g.list.length === 8 ? 4 : Math.min(5, Math.max(3, g.list.length))}">${g.list.map(cardHtml).join("")}</div>
+      <div class="grid${row ? " row" : ""}${row && g.list.length === 9 ? " mix" : ""}${row && g.list.length === 7 ? " seven" : ""}${row && (g.list.length === 6 || (g.id === six && g.list.length === 8)) ? " six" : ""}${g.list.length === 3 && g.list.every((v) => v.ratio === "16:9") ? " big3" : ""}" style="--n:${g.list.length === 8 ? 4 : Math.min(5, Math.max(3, g.list.length))}">${g.list.map(cardHtml).join("")}</div>
     </section>`;
   }).join("");
 

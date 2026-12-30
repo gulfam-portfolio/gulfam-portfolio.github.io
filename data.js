@@ -109,7 +109,7 @@ const SITE = {
   //  3) Google Drive video → share "Anyone with the link" karke link do:
   //     { type: "drive", src: "https://drive.google.com/file/d/FILE_ID/view", thumb: "thumbs/naam.webp", ... }
   //
-  // category: "documentary" | "ai" | "motion" | "type" | "ads" | "freelance" | "reels"  (neeche "sections" wale id)
+  // category: "documentary" | "ai" | "motion" | "type" | "ads" | "freelance" | "coaching" | "reels"  (neeche "sections" wale id)
   // ratio: "9:16" (vertical) ya "16:9" (horizontal)
   // len: "1:22" → video ki lambai (na likho to nahi dikhegi)
   // featured: true → sabse upar bada dikhega
@@ -142,7 +142,8 @@ const SITE = {
     { id: "type", title: "Typography", text: "Text does the talking: every word moves with the voice.",
       points: ["Hindi and English text animation", "Word-by-word reveals", "Highlights on key words", "Matching icons and characters"] },
     { id: "ai", title: "AI Reels", text: "Reels with an AI presenter, finished with editing and graphics." },
-    { id: "reels", title: "Reels", text: "Short vertical videos: history, politics, current affairs and promos." }
+    { id: "coaching", title: "Coaching Reels", text: "Batch launches, seminars and exam tips for Samyak IAS." },
+    { id: "reels", title: "Reels", text: "Short vertical videos: history, politics and current affairs." }
   ],
 
   videos: [
@@ -198,14 +199,6 @@ const SITE = {
       type: "file", src: "videos/free-astro-questions-clean.mp4", len: "0:20", thumb: "thumbs/free-astro-questions-clean.webp",
       desc: "Astrology app ad with photo cards, question bubbles and call to action." },
 
-    { title: "PM Modi in Czechia", client: "Current Affairs", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-czechia-full.mp4", len: "1:48", thumb: "thumbs/reel-czechia.webp",
-      desc: "Editorial paper-card look, presenter + motion cards." },
-
-    { title: "RAS Mains Seminar", client: "Samyak IAS", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-ras-seminar.mp4", len: "0:53", thumb: "thumbs/reel-ras-seminar.webp",
-      desc: "Seminar promo in black and gold: presenter, glowing titles and cinematic scenes." },
-
     { title: "OTS Paper Collage", client: "Samyak IAS", category: "motion", ratio: "9:16",
       type: "file", src: "videos/motion-ots-2.mp4", len: "1:22", thumb: "thumbs/motion-ots-2.webp",
       desc: "Course launch in a cut-paper collage style: torn cards, halftone cut-outs and taped photos." },
@@ -218,14 +211,6 @@ const SITE = {
       type: "file", src: "videos/reel-gsoc.mp4", len: "0:33", thumb: "thumbs/reel-gsoc.webp",
       desc: "Tech explainer: host, phone screens, step cards and fast cuts." },
 
-    { title: "The Delimitation Bill", client: "Samyak IAS", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-delimitation.mp4", len: "1:05", thumb: "thumbs/reel-delimitation.webp",
-      desc: "Current-affairs reel with an animated India map and seat charts." },
-
-    { title: "Garibi Hatao 1971", client: "Samyak IAS", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-garibi.mp4", len: "0:42", thumb: "thumbs/reel-garibi.webp",
-      desc: "Election history reel with archival photos and animated cards." },
-
     { title: "Israel’s New Government", client: "Current Affairs", category: "motion", ratio: "9:16",
       type: "file", src: "videos/reel-israel.mp4", len: "2:12", thumb: "thumbs/reel-israel.webp",
       desc: "Editorial paper-card look with a live seat count, photos and presenter." },
@@ -233,14 +218,6 @@ const SITE = {
     { title: "RAS Mock Test — Cartoon", client: "Samyak IAS", category: "motion", ratio: "9:16",
       type: "file", src: "videos/reel-papercut.mp4", len: "0:46", thumb: "thumbs/reel-papercut.webp",
       desc: "Torn-paper text and an animated cartoon character." },
-
-    { title: "RAS Mains Workshop", client: "Samyak IAS", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-ras-workshop.mp4", len: "1:02", thumb: "thumbs/reel-ras-workshop.webp",
-      desc: "Workshop promo: red neon keywords, class footage and title cards." },
-
-    { title: "Swatantra Party 1959", client: "Samyak IAS", category: "reels", ratio: "9:16",
-      type: "file", src: "videos/reel-swatantra.mp4", len: "1:26", thumb: "thumbs/reel-swatantra.webp",
-      desc: "History reel: old photos, stamps and paper textures." },
 
     { title: "The Bermuda Triangle", client: "Samyak IAS", category: "motion", ratio: "9:16",
       type: "file", src: "videos/motion-bermuda.mp4", len: "1:23", thumb: "thumbs/motion-bermuda.webp",
@@ -259,6 +236,58 @@ const SITE = {
       type: "file", src: "videos/ras-promo.mp4", len: "0:47", thumb: "thumbs/ras-promo.webp",
       desc: "AI presenter, word-synced hooks, icons and CTA.",
       points: ["AI presenter", "Word-synced text", "Animated icons", "QR code end screen"] },
+
+    { title: "100-Day Batch", client: "Samyak IAS", category: "coaching", ratio: "9:16",
+      type: "file", src: "videos/promo-batch-100.mp4", len: "1:34", thumb: "thumbs/promo-batch-100.webp",
+      desc: "RAS Mains batch launch: photo-grid cards, a calendar date reveal and presenter." },
+
+    { title: "Masterclass", client: "Samyak IAS", category: "coaching", ratio: "9:16",
+      type: "file", src: "videos/promo-masterclass.mp4", len: "1:57", thumb: "thumbs/promo-masterclass.webp",
+      desc: "Free RAS Mains webinar promo: presenter, exam scenes and bold yellow keywords." },
+
+    { title: "Minimum Marks", client: "Samyak IAS", category: "coaching", ratio: "9:16",
+      type: "file", src: "videos/reel-minimum-marks.mp4", len: "0:53", thumb: "thumbs/reel-minimum-marks.webp",
+      desc: "RAS Mains rule explained: presenter, exam scenes and big number titles." },
+
+    { title: "RAS Mains Seminar", client: "Samyak IAS", category: "coaching", ratio: "9:16",
+      type: "file", src: "videos/reel-ras-seminar.mp4", len: "0:53", thumb: "thumbs/reel-ras-seminar.webp",
+      desc: "Seminar promo in black and gold: presenter, glowing titles and cinematic scenes." },
+
+    { title: "OTS Test Series", client: "Samyak IAS", category: "coaching", ratio: "9:16",
+      type: "file", src: "videos/promo-ots-kaushal.mp4", len: "1:51", thumb: "thumbs/promo-ots-kaushal.webp",
+      desc: "Test-series launch in maroon and yellow: day cards, growth chart and app screen." },
+
+    { title: "RAS Mains Workshop", client: "Samyak IAS", category: "coaching", ratio: "9:16",
+      type: "file", src: "videos/reel-ras-workshop.mp4", len: "1:02", thumb: "thumbs/reel-ras-workshop.webp",
+      desc: "Workshop promo: red neon keywords, class footage and title cards." },
+
+    { title: "The Delimitation Bill", client: "Samyak IAS", category: "reels", ratio: "9:16",
+      type: "file", src: "videos/reel-delimitation.mp4", len: "1:05", thumb: "thumbs/reel-delimitation-cover.webp",
+      desc: "Current-affairs reel with an animated India map and seat charts." },
+
+    { title: "50 Years Later", client: "Samyak IAS", category: "reels", ratio: "9:16",
+      type: "file", src: "videos/reel-delimitation-2.mp4", len: "1:04", thumb: "thumbs/reel-delimitation-2.webp",
+      desc: "Delimitation series, part 2: seat charts, an animated India map and a timeline of past delimitations." },
+
+    { title: "The Old Census", client: "Samyak IAS", category: "reels", ratio: "9:16",
+      type: "file", src: "videos/reel-delimitation-3.mp4", len: "0:58", thumb: "thumbs/reel-delimitation-3.webp",
+      desc: "Delimitation series, part 3: clock, population charts and a north and south balance scale." },
+
+    { title: "Women’s 272 Seats", client: "Samyak IAS", category: "reels", ratio: "9:16",
+      type: "file", src: "videos/reel-delimitation-4.mp4", len: "0:58", thumb: "thumbs/reel-delimitation-4.webp",
+      desc: "Delimitation series, part 4: women’s reservation explained with colored seats in an animated house." },
+
+    { title: "PM Modi in Czechia", client: "Current Affairs", category: "reels", ratio: "9:16",
+      type: "file", src: "videos/reel-czechia-full.mp4", len: "1:48", thumb: "thumbs/reel-czechia.webp",
+      desc: "Editorial paper-card look, presenter + motion cards." },
+
+    { title: "Garibi Hatao 1971", client: "Samyak IAS", category: "reels", ratio: "9:16",
+      type: "file", src: "videos/reel-garibi.mp4", len: "0:42", thumb: "thumbs/reel-garibi.webp",
+      desc: "Election history reel with archival photos and animated cards." },
+
+    { title: "Swatantra Party 1959", client: "Samyak IAS", category: "reels", ratio: "9:16",
+      type: "file", src: "videos/reel-swatantra.mp4", len: "1:26", thumb: "thumbs/reel-swatantra.webp",
+      desc: "History reel: old photos, stamps and paper textures." },
 
   ]
 };
