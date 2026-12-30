@@ -147,8 +147,34 @@
     const own = list.length > 1, rest = groups.filter((x) => x !== g).map((x) => x.list.filter((y) => y.ratio !== "16:9"));
     const show = own ? list : [0, 1].flatMap((n) => rest.map((l) => l[n])).filter(Boolean).slice(0, v.reel ? 6 : 3), wide = show.every((x) => x.ratio === "16:9");
     return `<div class="lb-more"><h4>${own ? `More in ${esc(g.title)} <span>${pos + 1} of ${list.length}</span>` : "More work"}</h4>
-      <div class="lb-grid${wide ? " wide" : show.length === 8 ? " c4" : show.length > 3 ? " crop" : ""}">${show.map((x) => `<button data-v="${vids.indexOf(x)}" title="${esc(x.title)}" aria-label="${x === v ? "Now playing: " : "Play "}${esc(x.title)}"${x === v ? ' aria-current="true"' : ""}><img loading="lazy" src="${esc(x.thumb)}" alt=""></button>`).join("")}</div></div>`;
+      <div class="lb-grid${wide ? " wide" : show.length > 6 ? " c4" : show.length > 3 ? " crop" : ""}">${show.map((x) => `<button data-v="${vids.indexOf(x)}" title="${esc(x.title)}" aria-label="${x === v ? "Now playing: " : "Play "}${esc(x.title)}"${x === v ? ' aria-current="true"' : ""}><img loading="lazy" src="${esc(x.thumb)}" alt=""></button>`).join("")}</div></div>`;
   };
+  // video khatam: agli video ki photo aur naam. Hissa khatam ho to agle hisse ki pehli video.
+  const nextOf = (v) => {
+    if (list.length > 1 && list[pos + 1]) return list[pos + 1];
+    const i = groups.findIndex((g) => g.list.includes(v));
+    return groups[(i + 1) % groups.length].list[0];
+  };
+  function endScreen(v) {
+    const p = body.querySelector("video"), n = nextOf(v);
+    if (!p || !n || n === v) return;
+    p.addEventListener("ended", () => {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else if (p.webkitDisplayingFullscreen) p.webkitExitFullscreen();
+      if (body.querySelector(".lb-end")) return;
+      const g = groups.find((x) => x.list.includes(n));
+      body.insertAdjacentHTML("beforeend", `<div class="lb-end"><div class="lb-end-in">
+        <img class="${n.ratio === "9:16" ? "" : "wide"}" src="${esc(n.thumb)}" alt="">
+        <div><p>Up next in ${esc(g.title)}</p><h4>${esc(n.title)}</h4>
+        <div class="lb-end-act"><button class="btn btn-primary" data-n>▶ Play next</button><button class="btn btn-ghost" data-r>Watch again</button></div></div></div></div>`);
+      const end = body.querySelector(".lb-end");
+      const hide = () => { const had = end.contains(document.activeElement); end.remove(); if (had) p.focus({ preventScroll: true }); };
+      p.addEventListener("play", hide, { once: true });
+      end.querySelector("[data-n]").onclick = () => { openVideo(n); body.querySelector("video")?.focus({ preventScroll: true }); };
+      end.querySelector("[data-r]").onclick = () => { p.currentTime = 0; p.play(); };
+      if (!$("lbInfo").contains(document.activeElement)) end.querySelector("[data-n]").focus({ preventScroll: true });
+    });
+  }
   const go = (d) => { const n = list[pos + d]; if (n) openVideo(n); };
   // video khuli ho to Tab se peeche ki website par na jaaye
   const behind = (off) => [...document.body.children].forEach((el) => { if (el !== lb && el.tagName !== "SCRIPT") el.inert = off; });
@@ -163,7 +189,7 @@
     if (v.type === "youtube") html = `<iframe class="${r}" src="https://www.youtube.com/embed/${ytId(v.src)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
     else if (v.type === "drive") html = `<iframe class="${r}" src="https://drive.google.com/file/d/${driveId(v.src)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
     else html = `<video class="${r}" src="${esc(v.src)}" ${v.thumb ? `poster="${esc(v.thumb)}"` : ""} controls autoplay playsinline></video>`;
-    body.innerHTML = html;
+    body.innerHTML = html; endScreen(v);
     const inside = $("lbInfo").contains(document.activeElement);
     $("lbInfo").innerHTML = v.title ? `<div class="lb-txt">${v.client ? `<div class="lb-meta"><b>${esc(v.client)}</b>${v.len ? `<span>${esc(v.len)}</span>` : ""}</div>` : ""}<h3>${esc(v.title)}${g && list.length > 1 ? ` <small>${pos + 1} of ${list.length} in ${esc(g.title)}</small>` : ""}</h3>${v.desc ? `<p>${esc(v.desc)}</p>` : ""}</div>${actions(v)}${moreHtml(v, g)}` : "";
     $("lbInfo").querySelectorAll("[data-v]").forEach((b) => { b.onclick = () => { if (!b.hasAttribute("aria-current")) openVideo(vids[b.dataset.v]); }; });
