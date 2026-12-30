@@ -207,6 +207,10 @@ const SITE = {
       type: "file", src: "videos/motion-ots-1.mp4", len: "1:20", thumb: "thumbs/motion-ots-1.webp",
       desc: "Course launch in red and yellow: bold titles, answer-sheet animation and counters." },
 
+    { title: "Test Series Chat", client: "Samyak IAS", category: "motion", ratio: "9:16",
+      type: "file", src: "videos/motion-chat.mp4", len: "1:20", thumb: "thumbs/motion-chat.webp",
+      desc: "Test-series promo told as an animated phone chat: live typing, replies and highlighted offers." },
+
     { title: "Google Summer of Code", client: "Code Innings", category: "motion", ratio: "9:16",
       type: "file", src: "videos/reel-gsoc.mp4", len: "0:33", thumb: "thumbs/reel-gsoc.webp",
       desc: "Tech explainer: host, phone screens, step cards and fast cuts." },

@@ -147,7 +147,7 @@
     const own = list.length > 1, rest = groups.filter((x) => x !== g).map((x) => x.list.filter((y) => y.ratio !== "16:9"));
     const show = own ? list : [0, 1].flatMap((n) => rest.map((l) => l[n])).filter(Boolean).slice(0, v.reel ? 6 : 3), wide = show.every((x) => x.ratio === "16:9");
     return `<div class="lb-more"><h4>${own ? `More in ${esc(g.title)} <span>${pos + 1} of ${list.length}</span>` : "More work"}</h4>
-      <div class="lb-grid${wide ? " wide" : show.length > 6 ? " c4" : show.length > 3 ? " crop" : ""}">${show.map((x) => `<button data-v="${vids.indexOf(x)}" title="${esc(x.title)}" aria-label="${x === v ? "Now playing: " : "Play "}${esc(x.title)}"${x === v ? ' aria-current="true"' : ""}><img loading="lazy" src="${esc(x.thumb)}" alt=""></button>`).join("")}</div></div>`;
+      <div class="lb-grid${wide ? " wide" : show.length > 8 ? " c5" : show.length > 6 ? " c4" : show.length > 3 ? " crop" : ""}">${show.map((x) => `<button data-v="${vids.indexOf(x)}" title="${esc(x.title)}" aria-label="${x === v ? "Now playing: " : "Play "}${esc(x.title)}"${x === v ? ' aria-current="true"' : ""}><img loading="lazy" src="${esc(x.thumb)}" alt=""></button>`).join("")}</div></div>`;
   };
   // video khatam: agli video ki photo aur naam. Hissa khatam ho to agle hisse ki pehli video.
   const nextOf = (v) => {
