@@ -135,7 +135,7 @@ const SITE = {
   // Work ke alag-alag hisse. Order, naam aur line yahan se badlo. Khaali hissa apne aap chhup jaata hai.
   sections: [
     { id: "documentary", title: "Documentary", text: "Long-form films on history and politics. These are short excerpts." },
-    { id: "freelance", title: "Freelance", text: "Jewelry product edits, app ads and gym promos.", flip: true,
+    { id: "freelance", title: "Freelance", text: "Jewelry product edits, app ads, gym promos and tech explainers.", flip: true,
       points: ["Macro product shots", "Glow and light sweeps", "Fast, rhythmic cuts", "Glitch and split-screen transitions"] },
     { id: "motion", title: "Motion Graphics", text: "Pure design and animation: maps, charts, text and characters." },
     { id: "ads", title: "Ads & Offers", text: "Promos and festival offers made for brands." },
@@ -179,6 +179,10 @@ const SITE = {
       type: "file", src: "videos/free-miggz.mp4", len: "0:38", thumb: "thumbs/free-miggz.webp",
       desc: "Custom gold pendant edit with glow, glitch and split-screen transitions." },
 
+    { title: "Google Summer of Code", client: "Code Innings", category: "freelance", ratio: "9:16",
+      type: "file", src: "videos/reel-gsoc.mp4", len: "0:33", thumb: "thumbs/reel-gsoc.webp",
+      desc: "Tech explainer: host, phone screens, step cards and fast cuts." },
+
     { title: "Diamond Jewelry", client: "Jewelry", category: "freelance", ratio: "9:16",
       type: "file", src: "videos/free-diamonds.mp4", len: "0:25", thumb: "thumbs/free-diamonds.webp",
       desc: "Pendant and necklace close-ups with light sweeps and sparkle." },
@@ -199,6 +203,15 @@ const SITE = {
       type: "file", src: "videos/free-astro-questions-clean.mp4", len: "0:20", thumb: "thumbs/free-astro-questions-clean.webp",
       desc: "Astrology app ad with photo cards, question bubbles and call to action." },
 
+    { title: "RAS Promo Reel", client: "Samyak IAS", category: "motion", ratio: "9:16",
+      type: "file", src: "videos/ras-promo.mp4", len: "0:47", thumb: "thumbs/ras-promo.webp",
+      desc: "AI presenter, word-synced hooks, icons and CTA.",
+      points: ["AI presenter", "Word-synced text", "Animated icons", "QR code end screen"] },
+
+    { title: "Test Series Chat", client: "Samyak IAS", category: "motion", ratio: "9:16",
+      type: "file", src: "videos/motion-chat.mp4", len: "1:20", thumb: "thumbs/motion-chat.webp",
+      desc: "Test-series promo told as an animated phone chat: live typing, replies and highlighted offers." },
+
     { title: "OTS Paper Collage", client: "Samyak IAS", category: "motion", ratio: "9:16",
       type: "file", src: "videos/motion-ots-2.mp4", len: "1:22", thumb: "thumbs/motion-ots-2.webp",
       desc: "Course launch in a cut-paper collage style: torn cards, halftone cut-outs and taped photos." },
@@ -206,14 +219,6 @@ const SITE = {
     { title: "RAS Mains 2026", client: "Samyak IAS", category: "motion", ratio: "9:16",
       type: "file", src: "videos/motion-ots-1.mp4", len: "1:20", thumb: "thumbs/motion-ots-1.webp",
       desc: "Course launch in red and yellow: bold titles, answer-sheet animation and counters." },
-
-    { title: "Test Series Chat", client: "Samyak IAS", category: "motion", ratio: "9:16",
-      type: "file", src: "videos/motion-chat.mp4", len: "1:20", thumb: "thumbs/motion-chat.webp",
-      desc: "Test-series promo told as an animated phone chat: live typing, replies and highlighted offers." },
-
-    { title: "Google Summer of Code", client: "Code Innings", category: "motion", ratio: "9:16",
-      type: "file", src: "videos/reel-gsoc.mp4", len: "0:33", thumb: "thumbs/reel-gsoc.webp",
-      desc: "Tech explainer: host, phone screens, step cards and fast cuts." },
 
     { title: "Israel’s New Government", client: "Current Affairs", category: "motion", ratio: "9:16",
       type: "file", src: "videos/reel-israel.mp4", len: "2:12", thumb: "thumbs/reel-israel.webp",
@@ -235,11 +240,6 @@ const SITE = {
       type: "file", src: "videos/ras-bold.mp4", len: "0:46", thumb: "thumbs/ras-bold.webp",
       desc: "Kinetic typography, gold icons and light animation.",
       points: ["Kinetic typography", "Gold line icons", "Light animation", "Logo end screen"] },
-
-    { title: "RAS Promo Reel", client: "Samyak IAS", category: "ai", ratio: "9:16",
-      type: "file", src: "videos/ras-promo.mp4", len: "0:47", thumb: "thumbs/ras-promo.webp",
-      desc: "AI presenter, word-synced hooks, icons and CTA.",
-      points: ["AI presenter", "Word-synced text", "Animated icons", "QR code end screen"] },
 
     { title: "100-Day Batch", client: "Samyak IAS", category: "coaching", ratio: "9:16",
       type: "file", src: "videos/promo-batch-100.mp4", len: "1:34", thumb: "thumbs/promo-batch-100.webp",
