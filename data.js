@@ -128,8 +128,8 @@ const SITE = {
   // Pehli screen par (phone aur laptop dono) chalne wali 3 chhoti jhalak. Click karne par "open" wali poori video khulti hai.
   heroReels: [
     { loop: "videos/loop-ots.mp4", open: "videos/motion-ots-2.mp4" },
-    { loop: "videos/loop-diamonds.mp4", open: "videos/free-diamonds.mp4" },
-    { loop: "videos/loop-bermuda.mp4", open: "videos/motion-bermuda.mp4" }
+    { loop: "videos/loop-ras.mp4", open: "videos/ras-promo.mp4" },
+    { loop: "videos/loop-chat.mp4", open: "videos/motion-chat.mp4" }
   ],
 
   // Work ke alag-alag hisse. Order, naam aur line yahan se badlo. Khaali hissa apne aap chhup jaata hai.
